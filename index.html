@@ -8,7 +8,9 @@
       name="description"
       content="VB Fitness Budapest - modern edzésirányok, top edzők, próbaledzés jelentkezés."
     />
-    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/elms-sans" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -36,7 +38,7 @@
         <div class="hero-overlay"></div>
 
         <div class="hero-content reveal">
-          <p class="hero-logo" aria-label="VB FITNESS">VB FIT△SS</p>
+          <p class="hero-logo" aria-label="VB FITNESS">VB FIT<span style="color:var(--accent)">△</span>SS</p>
           <p class="hero-subtitle">az új generáció sportközpontja</p>
 
           <div class="hero-tags" aria-label="Edzés kategóriák">
@@ -243,7 +245,7 @@
                 <span class="trainer-spec">STRETCHING</span>
               </div>
               <div class="trainer-overlay">
-                <button type="button" class="trainer-close" aria-label="Bezárás">&#127942;</button>
+                <button type="button" class="trainer-close" aria-label="Bezárás">&#215;</button>
                 <h3>Kovács Anna</h3>
                 <p class="trainer-badge">TOP edző</p>
                 <p>
@@ -265,7 +267,7 @@
                 <span class="trainer-spec">BOXING</span>
               </div>
               <div class="trainer-overlay">
-                <button type="button" class="trainer-close" aria-label="Bezárás">&#127942;</button>
+                <button type="button" class="trainer-close" aria-label="Bezárás">&#215;</button>
                 <h3>Nagy Péter</h3>
                 <p class="trainer-badge">Edző</p>
                 <p>
@@ -287,7 +289,7 @@
                 <span class="trainer-spec">YOGA</span>
               </div>
               <div class="trainer-overlay">
-                <button type="button" class="trainer-close" aria-label="Bezárás">&#127942;</button>
+                <button type="button" class="trainer-close" aria-label="Bezárás">&#215;</button>
                 <h3>Szabó Réka</h3>
                 <p class="trainer-badge">Edző</p>
                 <p>
@@ -309,7 +311,7 @@
                 <span class="trainer-spec">FUNCTIONAL</span>
               </div>
               <div class="trainer-overlay">
-                <button type="button" class="trainer-close" aria-label="Bezárás">&#127942;</button>
+                <button type="button" class="trainer-close" aria-label="Bezárás">&#215;</button>
                 <h3>Tóth Márton</h3>
                 <p class="trainer-badge">Edző</p>
                 <p>
@@ -419,11 +421,27 @@
 
       <section class="section section-dark" id="location">
         <div class="container location-wrap reveal">
-          <h2>Helyszín</h2>
-          <div class="location-info">
-            <p><span class="dot">&#9679;</span> Budapest, Andrássy út 22-24</p>
-            <p><span class="dot">&#9679;</span> Hétfő - Péntek: 07:30 - 21:00<br />Szombat - Vasárnap: 09:30 - 14:30</p>
+          <div class="location-copy">
+            <p class="location-kicker">Budapest flagship club</p>
+            <h2>Helyszín</h2>
+            <p class="location-intro">
+              A VB FITNESS tere Budapest egyik legkarakteresebb edzéshelyszíne: központi
+              lokáció, letisztult enteriőr és gyors hozzáférés a város ritmusához.
+            </p>
           </div>
+
+          <div class="location-info">
+            <article class="location-card">
+              <span class="location-card-label">Cím</span>
+              <p>Budapest, Andrássy út 22-24</p>
+            </article>
+            <article class="location-card">
+              <span class="location-card-label">Nyitvatartás</span>
+              <p>Hétfő - Péntek: 07:30 - 21:00</p>
+              <p>Szombat - Vasárnap: 09:30 - 14:30</p>
+            </article>
+          </div>
+
           <div class="location-actions">
             <a href="#signup" class="location-cta">Jelentkezz</a>
             <a href="tel:+36301234567" class="location-phone">+36 (30) 123-4567</a>
@@ -441,7 +459,7 @@
     </main>
 
     <footer class="site-footer">
-      <p class="footer-logo" aria-label="VB FITNESS">VB FIT△SS</p>
+      <p class="footer-logo" aria-label="VB FITNESS">VB FIT<span style="color:var(--accent)">△</span>SS</p>
       <nav aria-label="Lábléc navigáció" class="footer-nav">
         <a href="#about">Rólunk</a>
         <a href="#directions">Irányok</a>
