@@ -21,7 +21,7 @@ first-load weight.
 
 ## Site notes (concept "Erőtér")
 
-- One gym in Budapest: Erőtér, IX. kerület, Vasöntő utca 7. (invented address).
+- One gym in Budapest: Erőtér, 1095 Budapest, IX. kerület, Vasöntő utca 7. (invented address); e-mail info@eroter.hu (plain text).
 - Informal Hungarian ("te"), sentence case. No "Ön" forms.
 - Palette ("more energy"): near-black base `#120708` (`--ox`), dark wine surface `#1E0C0E` (`--wine`),
   signal red `#FF3B2F` (`--red`), cream `#F3E9DA`, ink `#130406` (text on red/cream), mute `#DCCDB8`.
@@ -72,3 +72,18 @@ The drawer CTA prefills the booking with the trainer's first class and their own
 - `.btn{text-shadow:none}` is required: a text-shadow on `.hero__in` leaks into the contrast calculation.
 - Schedule board and price ledger are built in idle time (or on first interaction), below the fold.
 - Target: Lighthouse mobile >= 95, TBT < 150 ms, CLS 0.
+
+### Typography and motion notes
+
+- Big Shoulders accents (É, Ő, Á ...) rise 0.18em above the caps (accent top = 0.98em, caps = 0.80em).
+  Stacked display lines therefore need line-height >= 1.04 (>= 1.14 if the line above has a comma);
+  single headings get `padding-top:.1em` so the accent clears the eyebrow above. Never go below that.
+- The red facts band is exactly two lines on desktop (sized with `cqw` so line 1 never wraps), three phrases
+  stacked on mobile.
+- Trainer drawer fits one screen (photo 38vh, 15px bio, 2-column qualifications); only viewports shorter
+  than ~680px may scroll inside it.
+- Motion is added by JS only when motion is allowed (`html.anim`): masked heading reveal, fade-up blocks,
+  schedule rows/slots/"Kevés hely" pulse, SZÉP frame drawing, and the price "training board" reveal
+  (price slides up from a mask, thin red line draws under each row, the AJÁNLOTT frame draws last,
+  tab switch slides rows out and in). Final prices are always in the DOM; reduced motion shows everything at once.
+

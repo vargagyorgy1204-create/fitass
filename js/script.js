@@ -74,6 +74,29 @@
   const ft = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* ---- belépő mozgás: egyszer játszik, ha a blokk a nézetbe ér; mozgáscsökkentésnél semmi sem rejtett ---- */
+  const motionOK = !reduce.matches && "IntersectionObserver" in window;
+  let revealBatch = 0;
+  const io = motionOK ? new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).forEach((e) => {
+      const t = e.target;
+      if (t.dataset.st !== undefined) t.style.setProperty("--d", (revealBatch++ * 0.09).toFixed(2) + "s");
+      t.classList.add("in");
+      io.unobserve(t);
+    });
+    revealBatch = 0;
+  }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" }) : null;
+  const reveal = (el, d) => { if (!io || !el) return; el.classList.add("rv"); if (d) el.style.setProperty("--d", d + "s"); io.observe(el); };
+  function initMotion() {
+    if (!motionOK) return;
+    document.documentElement.classList.add("anim");
+    $$(".sec__t, .book h2, .band h2").forEach((h) => { h.innerHTML = `<span class="hl"><span class="hl__t">${h.innerHTML}</span></span>`; h.style.setProperty("--d", "0.1s"); io.observe(h); });
+    $$(".eyebrow-row, .eyebrow:not(.eyebrow-row .eyebrow)").forEach((e) => reveal(e));
+    $$(".sec__p, .pk__list, .book__p, .sum, .bh, .book__panel, .loc__main > *, .loc__img, .filters, .tabs, .plan__note, .band .btn").forEach((e) => reveal(e, 0.12));
+    $$(".tr__li").forEach((li, i) => reveal(li, 0.1 + i * 0.07));
+    io.observe($(".szepban"));
+  }
+
   /* ---- idő (Budapest) ---- */
   function budapestNow() {
     const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Budapest", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
@@ -279,7 +302,8 @@
     const rows = [], slotEls = [];
     DAYS.forEach((d, i) => {
       const row = document.createElement("article");
-      row.className = "drow" + (i === today ? " is-today" : "");
+      row.className = "drow" + (i === today ? " is-today" : "") + (motionOK ? " rvx" : "");
+      if (motionOK) row.dataset.st = "";
       row.innerHTML = `<h3 class="drow__d">${d}${i === today ? '<span class="drow__today">Ma</span>' : ""}</h3><div class="drow__s"></div>`;
       const box = $(".drow__s", row);
       SCHEDULE.filter((s) => s[0] === i).forEach((s) => {
@@ -289,13 +313,15 @@
         b.innerHTML = `<span class="bs__t">${s[1]}</span> <span class="bs__c">${CLASSES[s[2]].name}</span> <span class="bs__w">${s[3]}</span> <span class="bs__f">${s[4]} szabad hely</span>${few ? ' <span class="bs__tag">Kevés hely</span>' : ""}`;
         b.setAttribute("aria-label", `${s[1]} ${CLASSES[s[2]].name} ${s[3]}, ${s[4]} szabad hely${few ? ", kevés hely" : ""}, ${d}: próbaedzés foglalása`);
         b.addEventListener("click", () => setBooking(s[2], slotKey(s)));
+        b.style.setProperty("--i", box.children.length);
         box.append(b); slotEls.push(b);
       });
       board.append(row); rows.push(row);
+      if (motionOK) io.observe(row);
     });
     /* szűrő: Összes + 6 óra; View Transitions, ha van; mozgáscsökkentésnél nincs animáció */
     const fbox = $("#boardFilters"), count = $("#boardCount");
-    let filter = "all";
+    let filter = "all", userFiltered = false;
     [["all", "Összes"], ...Object.entries(CLASSES).map(([k, v]) => [k, v.name])].forEach(([k, label]) => {
       const b = document.createElement("button");
       b.type = "button"; b.dataset.f = k; b.textContent = label; b.setAttribute("aria-pressed", String(k === "all"));
@@ -304,14 +330,14 @@
     });
     const applyFilter = () => {
       slotEls.forEach((b) => { b.hidden = filter !== "all" && b.dataset.cls !== filter; });
-      rows.forEach((r) => { r.hidden = !$(".bs:not([hidden])", r); });
+      rows.forEach((r) => { r.hidden = !$(".bs:not([hidden])", r); if (!r.hidden && userFiltered) r.classList.add("in"); });
       $$("button", fbox).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
       const n = slotEls.filter((b) => !b.hidden).length;
       count.textContent = filter === "all" ? `${n} időpont a héten` : `${n} időpont a héten: ${CLASSES[filter].name}`;
     };
     function setFilter(k) {
       if (k === filter) return;
-      filter = k;
+      filter = k; userFiltered = true;
       if (reduce.matches) return applyFilter();
       if (document.startViewTransition) {
         slotEls.forEach((b, i) => { b.style.viewTransitionName = "bs" + i; });
@@ -331,12 +357,27 @@
     Object.entries(PLANS).forEach(([k, v]) => {
       const b = document.createElement("button");
       b.type = "button"; b.role = "tab"; b.textContent = v.label; b.dataset.plan = k;
-      b.addEventListener("click", () => { plan = k; renderPrices(); });
+      b.addEventListener("click", () => { if (plan === k) return; plan = k; renderPrices(true); });
       tabs.append(b);
     });
-    const row = (n, s, p, cls = "", inc = null, rec = false) => `<div class="lr ${cls}${rec ? " lr--rec" : ""}"><span class="lr__n">${n}${rec ? ' <span class="lr__badge">Ajánlott</span>' : ""}</span><span class="lr__s">${s}</span><span class="lr__p">${p}</span>${inc ? `<div class="lr__inc"><p class="lr__il">Tartalmazza</p><ul>${inc.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>`;
-    function renderPrices() {
+    const row = (n, s, p, cls = "", inc = null, rec = false) => `<div class="lr ${cls}${rec ? " lr--rec" : ""}"><span class="lr__n">${n}${rec ? ' <span class="lr__badge">Ajánlott</span>' : ""}</span><span class="lr__s">${s}</span><span class="lr__p"><span class="lr__pm">${p}</span></span>${inc ? `<div class="lr__inc"><p class="lr__il">Tartalmazza</p><ul>${inc.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>`;
+    let swapT = 0;
+    function renderPrices(swap) {
       $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.plan === plan)));
+      if (swap && motionOK && ledger.classList.contains("in")) {
+        // a mostani sorok lecsúsznak a maszk mögé, az újak ugyanúgy, gyorsabban érkeznek
+        clearTimeout(swapT);
+        ledger.classList.remove("in"); ledger.classList.add("out");
+        swapT = setTimeout(() => {
+          paintPrices();
+          ledger.style.setProperty("--st", "32ms");
+          ledger.classList.remove("out"); void ledger.offsetWidth; ledger.classList.add("in");
+        }, 210);
+        return;
+      }
+      paintPrices();
+    }
+    function paintPrices() {
       const p = PLANS[plan];
       const per = p.per ? '<span class="lr__per"> / fő</span>' : "";
       const note = $("#planNote"); note.hidden = !p.note; note.textContent = p.note || "";
@@ -345,8 +386,12 @@
       h += `<h3 class="lr__h">${p.unlimitedTitle}</h3>`;
       p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr) + per, "", INC[plan].unl); });
       ledger.innerHTML = h;
+      const rs = $$(".lr, .lr__h", ledger);
+      rs.forEach((r, i) => r.style.setProperty("--i", i));
+      ledger.style.setProperty("--n", rs.length);
     }
     renderPrices();
+    if (motionOK) io.observe(ledger);
   }
   const lateIdle = () => ("requestIdleCallback" in window ? requestIdleCallback(buildLate, { timeout: 1500 }) : setTimeout(buildLate, 800));
   if (document.readyState === "complete") lateIdle(); else addEventListener("load", lateIdle);
@@ -459,6 +504,7 @@
   legal.addEventListener("click", (e) => { if (e.target === legal) legal.close(); });
   legal.addEventListener("close", () => { if (legalOpener) legalOpener.focus({ preventScroll: true }); });
 
+  initMotion();
   openStatus();
   pick(current);
   radioEls.forEach((r) => { r.checked = r.value === "functional"; });
