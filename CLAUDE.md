@@ -1,0 +1,67 @@
+# Erőtér demo
+
+VarBro portfolio **concept** site for a fictional Budapest gym, not a real client. Static HTML/CSS/JS,
+no build step, deployed to GitHub Pages from `main` (root).
+
+- Repo: `vargagyorgy1204-create/fitass` (the repo and URL keep the old "Fitass" name)
+- Live: https://vargagyorgy1204-create.github.io/fitass/
+- The earlier Fitass site and concepts A/B are archived: branch `redesign`, tag `archive-concepts-abc`.
+
+## Testing: FAST vs FULL
+
+**FAST** (default, after any change): one screenshot at 1440x900 and one at 390x844, plus a console check
+(0 errors). Keep reports short. Screenshots go in `audit/` (only `audit/tmp/` is git-ignored).
+
+**FULL CHECK** (only when the prompt says so): content audit of every section, drawer and booking;
+function checks (all 6 picker classes, all 4 trainer drawers, every schedule slot, price tabs, form
+validation + success, menu, anchors, Esc/focus, reduced motion); viewports 1920x1080, 1536x864,
+1440x900, 1366x768, 1280x720, 820x1180, 390x844, 360x740 (no overflow, no clipped text, CTAs visible);
+Lighthouse mobile + desktop, 3 runs; console and network (0 errors, 0 404s, nothing fetched twice);
+first-load weight.
+
+## Site notes (concept "Erőtér")
+
+- One gym in Budapest: Erőtér, IX. kerület, Vasöntő utca 7. (invented address).
+- Informal Hungarian ("te"), sentence case. No "Ön" forms.
+- Palette: oxblood `#2A0B0E`, wine `#3D1116`, signal red `#E63A2E`, cream `#F3E9DA`, ink `#130406`,
+  mute `#DCCDB8`. Red is for buttons and large type only; small red text uses `#FF6A5C` (on dark) or
+  `#A81F15` (on cream).
+- Fonts (self-hosted woff2, latin + latin-ext in `fonts/`): Big Shoulders Display 800/900 (display),
+  Space Grotesk (text).
+- Icons: inline SVG copied from `lucide-static` (stroke 1.75, `currentColor`, `aria-hidden`). No icon script.
+- Images: our own Canva visuals as WebP in `media/` (hero 1280/1920/2560 + phone crop, classes 720/480,
+  trainers 720/480, location 800/1280/1680). Originals live in `media/src/` (git-ignored). No hotlinked media.
+- Keep `noindex`, the footer concept sentence, the image-illustration line and the "Made by VarBro" pill
+  (links to https://varbro.pro).
+- Contact is fake: `tel:+36300000000`, e-mail as plain text (no `mailto:`), social buttons are demo buttons.
+- Only claims the content can back: no invented stats, no superlatives, no medical promises, no
+  champion titles. Facts must match everywhere (picker, schedule, trainer rows, drawer, prices, booking).
+- Files: `index.html`, `css/style.css`, `js/script.js`. No libraries.
+
+### Single sources of truth (`js/script.js`)
+
+- `CLASSES`: class names, tag line, duration, level, intensity, description, trainers.
+- `SCHEDULE`: weekly slots `[day, time, class, trainer]` (Mon = 0). Opening hours: Mon-Fri 7:30-21:00,
+  Sat-Sun 9:30-14:30 (also in the hero status, Helyszín section and `openStatus`).
+- `PLANS`: all prices (group, personal, split). Nothing else in the page states a price.
+- Trainer rows, experience and the drawer content (bio, qualifications in a `<template>`) are in
+  `index.html`; the drawer reads them from there.
+
+### Trainer - class mapping
+
+- Kovács Anna: Stretching (8 év)
+- Nagy Péter: Boxing, Upper Body (10 év)
+- Szabó Réka: Yoga flow, Stretching (7 év)
+- Tóth Márton: Functional Training, TRX (9 év)
+
+The drawer CTA prefills the booking with the trainer's first class and their own next session.
+
+### Behaviour notes
+
+- Hero: line-mask reveal (<= 1 s, no preloader); desktop photo scrub with CSS scroll-driven animation
+  (`@supports` guarded). Primary CTA is magnetic on fine pointers.
+- Trainers: cursor-following portrait on fine pointer >= 901px (off under reduced motion; then a static
+  photo). Click/Enter opens a native modal `<dialog>` drawer (focus trap, Esc, backdrop, scroll lock).
+- `.btn{text-shadow:none}` is required: a text-shadow on `.hero__in` leaks into the contrast calculation.
+- Schedule board and price ledger are built in idle time (or on first interaction), below the fold.
+- Target: Lighthouse mobile >= 95, TBT < 150 ms, CLS 0.

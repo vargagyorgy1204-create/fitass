@@ -1,0 +1,44 @@
+{
+ "c-mobile": {
+  "perf": 93,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 63,
+  "LCP": "1.6 s",
+  "CLS": "0",
+  "TBT": "300 ms",
+  "FCP": "1.6 s",
+  "bytes": "Total size was 700 KiB",
+  "failing": [
+   "total-blocking-time(0.78)",
+   "max-potential-fid(0.4)",
+   "mainthread-work-breakdown(0)",
+   "unminified-javascript(0.5)",
+   "is-crawlable(0)",
+   "cache-insight(0.5)",
+   "document-latency-insight(0.5)",
+   "network-dependency-tree-insight(0)",
+   "render-blocking-insight(0)"
+  ]
+ },
+ "c-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 63,
+  "LCP": "0.5 s",
+  "CLS": "0",
+  "TBT": "10 ms",
+  "FCP": "0.4 s",
+  "bytes": "Total size was 556 KiB",
+  "failing": [
+   "unminified-javascript(0.5)",
+   "is-crawlable(0)",
+   "cache-insight(0)",
+   "document-latency-insight(0.5)",
+   "image-delivery-insight(0.5)",
+   "network-dependency-tree-insight(0)",
+   "render-blocking-insight(0.5)"
+  ]
+ }
+}
