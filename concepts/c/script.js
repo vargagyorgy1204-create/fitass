@@ -82,14 +82,14 @@
     const ic = $(".hero__status .icon");
     if (ic) ic.innerHTML = mins >= o && mins < c ? DOOR_OPEN : DOOR_CLOSED;
   }
-  function nextSlot(cls) {
+  function nextSlot(cls, who) {
     const { day, mins } = budapestNow();
     for (let off = 0; off < 8; off++) {
       const d = (day + off) % 7;
-      const hit = SCHEDULE.filter((s) => s[0] === d && s[2] === cls).find((s) => off > 0 || +s[1].slice(0, 2) * 60 + +s[1].slice(3) > mins);
+      const hit = SCHEDULE.filter((s) => s[0] === d && s[2] === cls && (!who || s[3] === who)).find((s) => off > 0 || +s[1].slice(0, 2) * 60 + +s[1].slice(3) > mins);
       if (hit) return hit;
     }
-    return SCHEDULE.find((s) => s[2] === cls);
+    return who ? nextSlot(cls) : SCHEDULE.find((s) => s[2] === cls);
   }
   const slotKey = (s) => `${s[0]}|${s[1]}|${s[2]}`;
 
@@ -101,62 +101,136 @@
 
   /* ---- órák ---- */
 
-  /* ---- edzők (signature: név -> fotó) ---- */
-  const TRAINERS = {
-    anna:   "Kovács Anna edző mosolyogva, karba tett kézzel áll a teremben",
-    peter:  "Nagy Péter edző egy bokszzsákra támaszkodva áll a teremben",
-    reka:   "Szabó Réka edző jógamatracot tart a karjában a teremben",
-    marton: "Tóth Márton edző a teremben áll, mellette TRX szalagok lógnak",
+  /* ---- edzők: lista + kurzor-előnézet + profil fiók ---- */
+  const TR = {
+    anna:   { who: "Kovács Anna", cls: "stretching", alt: "Kovács Anna edző mosolyogva, karba tett kézzel áll a teremben",
+              bio: "Mozgásterapeuta háttérrel dolgozik. Az óráin a mobilitásra, a testtartásra és a légzésre figyelünk, lassan és pontosan. Aki egész nap ül, tőle egy rövid rutint is kap, amit otthon is folytathat.",
+              certs: ["Mozgásterapeuta végzettség", "Nyújtás- és mobilitásoktatói képzés", "Elsősegély-tanfolyam"] },
+    peter:  { who: "Nagy Péter", cls: "boxing", alt: "Nagy Péter edző egy bokszzsákra támaszkodva áll a teremben",
+              bio: "Korábban amatőr versenyeken bokszolt, ma technikát és kondíciót tanít. Az óráin először a lábmunka és az alapütések jönnek, a tempót te állítod be. Az Upper Body órákon a vállra, a hátra és a karra épít fokozatos terheléssel.",
+              certs: ["Boksz edzői képesítés", "Személyi edzői végzettség", "Elsősegély-tanfolyam"] },
+    reka:   { who: "Szabó Réka", cls: "yoga", alt: "Szabó Réka edző jógamatracot tart a karjában a teremben",
+              bio: "Az óráit a folyamatos mozgás és a tudatos légzés köré építi. A pózokat több változatban mutatja meg, így kezdőként is megtalálod a hozzád illőt. A Stretching órákon a nyújtásé a főszerep, kényelmes tempóban.",
+              certs: ["Jógaoktatói képzés", "Mobilitás- és nyújtásoktatói képzés", "Elsősegély-tanfolyam"] },
+    marton: { who: "Tóth Márton", cls: "functional", alt: "Tóth Márton edző a teremben áll, mellette TRX szalagok lógnak",
+              bio: "Erőnléti edzőként a mozgásminták pontos kivitelezésére figyel. A Functional Training és a TRX órákon is megmutatja, hogyan könnyíthetsz vagy nehezíthetsz egy gyakorláson. Az órái intenzívek, a terhelést mégis hozzád igazítja.",
+              certs: ["Funkcionális tréner képzés", "Személyi edzői végzettség", "Szalagos tréning oktatói tanfolyam"] },
   };
   const trSrc = (v, small) => `../media/c3-trainer-${v}${small ? "-480" : ""}.webp`;
   const trSet = (v) => `${trSrc(v, true)} 480w, ${trSrc(v)} 720w`;
-  const list = $("#trList");
-  const items = $$(".tr__li", list);
-  const stage = $("#stage");
+  const tr = $("#tr");
+  const items = $$(".tr__li", tr);
   const img = $("#stageImg");
-  const desktop = matchMedia("(min-width: 900px)");
+  const cur = $("#trCur");
+  const curImgs = $$("img", cur);
+  const cursorMode = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference)");
   const warmed = new Set(["anna"]);
   let activeV = "anna";
-  function mount() {
-    const li = items.find((i) => i.dataset.v === activeV);
-    const target = desktop.matches ? stage : $(".tr__slot", li);
-    if (img.parentElement !== target) target.append(img);
-  }
   function warm(v) { // betöltés szándékra (hover / fókusz / érintés)
     if (warmed.has(v)) return;
     warmed.add(v);
     const i = new Image();
     i.sizes = img.sizes; i.srcset = trSet(v); i.src = trSrc(v);
   }
-  function selectTrainer(v) {
+  function showStage(v) { // statikus fotó: mobil, érintés, mozgáscsökkentés
     if (v === activeV) return;
     activeV = v;
-    items.forEach((i) => {
-      const on = i.dataset.v === v;
-      i.classList.toggle("is-on", on);
-      $(".tr__btn", i).setAttribute("aria-pressed", String(on));
-    });
-    mount();
     img.loading = "eager";
-    img.alt = TRAINERS[v];
+    img.alt = TR[v].alt;
     img.srcset = trSet(v);
     img.src = trSrc(v);
     img.classList.remove("is-in");
     (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
       if (activeV !== v) return;
       void img.offsetWidth;
-      img.classList.add("is-in"); // lassú zoom + felfedés; mozgáscsökkentésnél a CSS kikapcsolja
+      img.classList.add("is-in"); // mozgáscsökkentésnél a CSS kikapcsolja
     });
   }
-  items.forEach((li) => {
-    const b = $(".tr__btn", li), v = li.dataset.v;
-    b.addEventListener("click", () => selectTrainer(v));
-    b.addEventListener("focus", () => warm(v));
-    b.addEventListener("pointerdown", () => warm(v));
-    b.addEventListener("pointerenter", (e) => { warm(v); if (e.pointerType === "mouse" && desktop.matches) selectTrainer(v); });
+  /* kurzor-előnézet: transform-only, késleltetett követés */
+  let cx = 0, cy = 0, tx = 0, ty = 0, raf = 0, curShown = false;
+  const curLoop = () => {
+    cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
+    cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+    raf = Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(curLoop) : 0;
+  };
+  function curMove(e) {
+    const w = 280, h = 360, g = 28;
+    tx = e.clientX + g + w > innerWidth - 8 ? e.clientX - g - w : e.clientX + g;
+    ty = Math.min(Math.max(e.clientY - h / 2, 8), innerHeight - h - 8);
+    if (!curShown) { cx = tx; cy = ty; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
+    if (!raf) raf = requestAnimationFrame(curLoop);
+  }
+  function curShow(v) {
+    const ci = curImgs.find((i) => i.dataset.v === v);
+    if (!ci.getAttribute("src")) { ci.srcset = trSet(v); ci.sizes = "280px"; ci.src = trSrc(v); }
+    curImgs.forEach((i) => i.classList.toggle("is-on", i === ci));
+    cur.classList.add("is-show"); curShown = true;
+  }
+  const curHide = () => { cur.classList.remove("is-show"); curShown = false; };
+  function syncMode() {
+    tr.classList.toggle("tr--cursor", cursorMode.matches);
+    if (!cursorMode.matches) curHide();
+  }
+  cursorMode.addEventListener("change", syncMode);
+  syncMode();
+  const mouseOnly = (fn) => (e) => { if (e.pointerType === "mouse" && cursorMode.matches) fn(e); };
+  $("#trList").addEventListener("pointermove", mouseOnly((e) => {
+    curMove(e);
+    if (!curShown) { const li = e.target.closest(".tr__li"); if (li) curShow(li.dataset.v); }
+  }));
+  $("#trList").addEventListener("pointerleave", mouseOnly(curHide));
+  addEventListener("scroll", () => { if (curShown) curHide(); }, { passive: true });
+
+  /* profil fiók (<dialog>: fókuszcsapda, Esc, háttérzár a böngészőtől) */
+  const dr = $("#trDrawer");
+  let openV = null, openRow = null, skipRefocus = false;
+  const lock = (on) => document.documentElement.classList.toggle("lock", on);
+  function openDrawer(v, row) {
+    const t = TR[v], li = row.closest(".tr__li");
+    openV = v; openRow = row;
+    $("#drImg").src = trSrc(v); $("#drImg").srcset = trSet(v); $("#drImg").sizes = "(min-width: 520px) 520px, 100vw"; $("#drImg").alt = t.alt;
+    $("#drRole").textContent = $(".tr__spec", li).textContent;
+    $("#drName").textContent = t.who;
+    $("#drExp").textContent = $(".tr__exp", li).textContent;
+    $("#drBio").textContent = t.bio;
+    $("#drCerts").innerHTML = t.certs.map((c) => `<li>${c}</li>`).join("");
+    curHide(); lock(true);
+    dr.showModal();
+    dr.querySelector(".drawer__in").scrollTop = 0;
+  }
+  function closeDrawer() { if (dr.open) dr.close(); lock(false); }
+  dr.addEventListener("close", () => {
+    lock(false);
+    if (!skipRefocus && openRow) openRow.focus({ preventScroll: true });
+    skipRefocus = false;
   });
-  desktop.addEventListener("change", mount);
-  mount();
+  dr.addEventListener("click", (e) => { if (e.target === dr) closeDrawer(); }); // háttér-kattintás
+  $("#drClose").addEventListener("click", closeDrawer);
+  dr.addEventListener("keydown", (e) => { // fókuszcsapda: Tab körbeér a fiókon belül
+    if (e.key !== "Tab") return;
+    const f = $$("button, a[href]", dr).filter((x) => x.offsetParent !== null);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  $("#drBook").addEventListener("click", () => {
+    const t = TR[openV];
+    skipRefocus = true;
+    closeDrawer();
+    setBooking(t.cls, slotKey(nextSlot(t.cls, t.who)));
+  });
+
+  items.forEach((li) => {
+    const b = $(".tr__row", li), v = li.dataset.v;
+    b.addEventListener("click", () => { showStage(v); openDrawer(v, b); });
+    b.addEventListener("focus", () => { warm(v); if (!cursorMode.matches) showStage(v); });
+    b.addEventListener("pointerdown", () => warm(v));
+    b.addEventListener("pointerenter", (e) => {
+      warm(v);
+      if (e.pointerType !== "mouse") return;
+      if (cursorMode.matches) { curMove(e); curShow(v); } else if (matchMedia("(min-width: 900px)").matches) showStage(v);
+    });
+  });
 
   /* ---- osztályválasztó (A konverziós motorja) ---- */
   const pkItems = $$(".pk__i");

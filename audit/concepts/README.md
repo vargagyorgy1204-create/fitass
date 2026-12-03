@@ -59,3 +59,8 @@ A SEO pont (63) szándékosan alacsony: `noindex` van az oldalon, ezt a Lighthou
 - Lucide CDN script removed; 18 icons are inline SVG copied from lucide-static (currentColor, stroke 1.75, aria-hidden, width/height set). The open/closed door icon swaps its inner markup in JS.
 - Schedule board and price ledger build in idle time (or on first interaction).
 - Lighthouse mobile ×3: perf 100 / 99 / 99, TBT 90 / 110 / 100 ms, CLS 0, a11y/best-practices 100 (SEO 63 is the intentional noindex). Desktop 100 ×3.
+
+## Erőtér (C) – trainer roster
+- Rows: index, name, specialty, experience badge (Anna 8, Péter 10, Réka 7, Márton 9 év), arrow. Desktop fine-pointer: cursor-following portrait preview (transform-only); touch/reduced motion: static photo.
+- Click/Enter opens a native modal dialog drawer (focus trap, Esc, backdrop, scroll lock). CTA prefills booking with the trainer first class and their own next slot.
+- Lighthouse mobile x3: 99/99/99, TBT 110/90/80 ms, CLS 0. Screenshots: c-trainers-*.png.

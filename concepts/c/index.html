@@ -113,33 +113,71 @@
 
     <!-- TRAINERS -->
     <section class="sec" id="edzok" aria-labelledby="edzok-t">
-      <p class="eyebrow">[ 02 // EDZŐK ]</p>
+      <div class="eyebrow-row"><p class="eyebrow">[ 02 // EDZŐK ]</p><p class="eyebrow eyebrow--r">Szakértelem. Fegyelem. Eredmény.</p></div>
       <h2 id="edzok-t" class="sec__t">Négy edző</h2>
-      <p class="sec__p">Válassz egy nevet, és megmutatjuk az edzőt.</p>
-      <div class="tr">
+      <p class="sec__p">Válassz egy nevet, és megnyitjuk az edző profilját.</p>
+      <div class="tr" id="tr">
         <ul class="tr__list" id="trList">
-          <li class="tr__li is-on" data-v="anna">
-            <button type="button" class="tr__btn" aria-pressed="true">Kovács Anna</button>
-            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Stretching</p><p>Mozgásterapeuta háttérrel dolgozik. Óráin a mobilitás, a testtudat és a sérülésmegelőzés kap főszerepet.</p></div>
+          <li class="tr__li" data-v="anna">
+            <button type="button" class="tr__row" aria-haspopup="dialog">
+              <span class="tr__idx" aria-hidden="true">01</span>
+              <span class="tr__name">Kovács Anna</span>
+              <span class="tr__meta"><span class="tr__spec">Stretching</span><span class="tr__exp">8 év tapasztalat</span></span>
+              <svg class="icon tr__arr" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </button>
           </li>
           <li class="tr__li" data-v="peter">
-            <button type="button" class="tr__btn" aria-pressed="false">Nagy Péter</button>
-            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Boxing, Upper Body</p><p>Versenyzői múlttal érkezett. Energikus óráin a technika, az állóképesség és a mentális fókusz együtt fejlődik.</p></div>
+            <button type="button" class="tr__row" aria-haspopup="dialog">
+              <span class="tr__idx" aria-hidden="true">02</span>
+              <span class="tr__name">Nagy Péter</span>
+              <span class="tr__meta"><span class="tr__spec">Boxing, Upper Body</span><span class="tr__exp">10 év tapasztalat</span></span>
+              <svg class="icon tr__arr" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </button>
           </li>
           <li class="tr__li" data-v="reka">
-            <button type="button" class="tr__btn" aria-pressed="false">Szabó Réka</button>
-            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Yoga flow, Stretching</p><p>Óráit a dinamikus flow és a tudatos légzés egyensúlyára építi, hogy mindenki fókuszáltabban távozzon.</p></div>
+            <button type="button" class="tr__row" aria-haspopup="dialog">
+              <span class="tr__idx" aria-hidden="true">03</span>
+              <span class="tr__name">Szabó Réka</span>
+              <span class="tr__meta"><span class="tr__spec">Yoga flow, Stretching</span><span class="tr__exp">7 év tapasztalat</span></span>
+              <svg class="icon tr__arr" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </button>
           </li>
           <li class="tr__li" data-v="marton">
-            <button type="button" class="tr__btn" aria-pressed="false">Tóth Márton</button>
-            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Functional Training, TRX</p><p>Erőnléti specialista, aki a mozgásminták pontos kivitelezésére figyel. Órái intenzívek, mégis jól skálázhatók.</p></div>
+            <button type="button" class="tr__row" aria-haspopup="dialog">
+              <span class="tr__idx" aria-hidden="true">04</span>
+              <span class="tr__name">Tóth Márton</span>
+              <span class="tr__meta"><span class="tr__spec">Functional Training, TRX</span><span class="tr__exp">9 év tapasztalat</span></span>
+              <svg class="icon tr__arr" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </button>
           </li>
         </ul>
         <div class="tr__stage" id="stage">
           <img id="stageImg" class="tr__img" src="../media/c3-trainer-anna.webp" srcset="../media/c3-trainer-anna-480.webp 480w, ../media/c3-trainer-anna.webp 720w" sizes="(min-width: 900px) 336px, 240px" width="720" height="1281" loading="lazy" alt="Kovács Anna edző mosolyogva, karba tett kézzel áll a teremben">
         </div>
+        <div class="tcur" id="trCur" aria-hidden="true">
+          <div class="tcur__in">
+            <img data-v="anna" alt="" width="720" height="1281"><img data-v="peter" alt="" width="720" height="1281"><img data-v="reka" alt="" width="720" height="1281"><img data-v="marton" alt="" width="720" height="1281">
+            <span class="tcur__l">Profil megnyitása</span>
+          </div>
+        </div>
       </div>
     </section>
+
+    <dialog class="drawer" id="trDrawer" aria-labelledby="drName">
+      <button type="button" class="drawer__x" id="drClose" aria-label="Profil bezárása"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+      <div class="drawer__in">
+        <img class="drawer__img" id="drImg" width="720" height="1281" alt="">
+        <div class="drawer__body">
+          <p class="drawer__role" id="drRole"></p>
+          <h2 id="drName"></h2>
+          <p class="drawer__exp" id="drExp"></p>
+          <p class="drawer__bio" id="drBio"></p>
+          <h3>Képesítések</h3>
+          <ul class="drawer__certs" id="drCerts"></ul>
+        </div>
+        <div class="drawer__cta"><button type="button" class="btn btn--red" id="drBook"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></svg>Edzés foglalása vele</button></div>
+      </div>
+    </dialog>
 
     <!-- SCHEDULE -->
     <section class="sec sec--wine" id="orarend" aria-labelledby="orarend-t">
