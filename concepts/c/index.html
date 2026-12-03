@@ -16,8 +16,8 @@
   <link rel="preload" href="fonts/bigshoulders-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bigshoulders-900-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="../media/c-functional.webp" type="image/webp" fetchpriority="high" media="(max-width: 899px)">
-  <link rel="preload" as="image" href="../media/c-hero-1080.webp" type="image/webp" fetchpriority="high" media="(min-width: 900px)">
+  <link rel="preload" as="image" href="../media/c3-hero-phone.webp" type="image/webp" fetchpriority="high" media="(max-width: 899px)">
+  <link rel="preload" as="image" imagesrcset="../media/c3-hero-1280.webp 1280w, ../media/c3-hero-1920.webp 1920w, ../media/c3-hero-2560.webp 2560w" imagesizes="100vw" type="image/webp" fetchpriority="high" media="(min-width: 900px)">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -48,8 +48,8 @@
     <!-- HERO -->
     <section class="hero" aria-labelledby="h1">
       <picture class="hero__pic">
-        <source media="(min-width: 900px)" srcset="../media/c-hero-1080.webp" type="image/webp">
-        <img src="../media/c-functional.webp" width="720" height="1280" alt="Edzés harci kötéllel az Erőtér funkcionális zónájában, sötét, vörös tónusú fényben" fetchpriority="high">
+        <source media="(min-width: 900px)" type="image/webp" sizes="100vw" srcset="../media/c3-hero-1280.webp 1280w, ../media/c3-hero-1920.webp 1920w, ../media/c3-hero-2560.webp 2560w">
+        <img src="../media/c3-hero-phone.webp" width="720" height="1280" alt="Egy bokszoló edzés közben ütést mér egy nehéz bokszzsákra, sötét, téglafalas teremben, vörös neonfényben" fetchpriority="high">
       </picture>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__in">
@@ -85,12 +85,12 @@
         </div>
         <article class="pk__card" aria-live="polite">
           <div class="pk__photo">
-            <img class="pv is-on" data-class="functional" src="../media/c-functional.webp" width="720" height="1280" loading="lazy" alt="Vendég harci kötéllel edz">
-            <img class="pv" data-class="yoga" data-src="../media/c-yoga.webp" width="720" height="1280" alt="Vendég nyújtó jógapózban, felfelé nyúló karral">
-            <img class="pv" data-class="upper" data-src="../media/c-upper.webp" width="720" height="1280" alt="Edző karikákon függeszkedik">
-            <img class="pv" data-class="boxing" data-src="../media/c-boxing.webp" width="720" height="1280" alt="Nagy Péter edző a teremben állva">
-            <img class="pv" data-class="stretching" data-src="../media/c-stretching.webp" width="720" height="1280" alt="Kovács Anna edző a teremben állva">
-            <img class="pv" data-class="trx" data-src="../media/c-trx.webp" width="720" height="1280" alt="Tóth Márton edző a teremben állva">
+            <img class="pv is-on" data-class="functional" src="../media/c3-class-functional.webp" srcset="../media/c3-class-functional-480.webp 480w, ../media/c3-class-functional.webp 720w" sizes="(min-width: 900px) 300px, 90vw" width="720" height="1281" loading="lazy" alt="Két sportoló harci kötéllel dolgozik, mögöttük egy edző biztatja őket">
+            <img class="pv" data-class="yoga" data-src="../media/c3-class-yoga.webp" data-srcset="../media/c3-class-yoga-480.webp 480w, ../media/c3-class-yoga.webp 720w" sizes="(min-width: 900px) 300px, 90vw" width="720" height="1281" alt="Edző vezeti a yoga flow órát: harcos pózban áll, mögötte két vendég követi a mozdulatot">
+            <img class="pv" data-class="upper" data-src="../media/c3-class-upper.webp" data-srcset="../media/c3-class-upper-480.webp 480w, ../media/c3-class-upper.webp 720w" sizes="(min-width: 900px) 300px, 90vw" width="720" height="1281" alt="Egy nő súlyzóval nyomja a vállát egy padon, mellette az edző a helyes mozdulatot mutatja">
+            <img class="pv" data-class="boxing" data-src="../media/c3-class-boxing.webp" data-srcset="../media/c3-class-boxing-480.webp 480w, ../media/c3-class-boxing.webp 720w" sizes="(min-width: 900px) 300px, 90vw" width="720" height="1281" alt="Nagy Péter pajzsot tart, egy tag ütést mér rá">
+            <img class="pv" data-class="stretching" data-src="../media/c3-class-stretching.webp" data-srcset="../media/c3-class-stretching-480.webp 480w, ../media/c3-class-stretching.webp 720w" sizes="(min-width: 900px) 300px, 90vw" width="720" height="1281" alt="Az edző segít egy vendégnek az ülő előrehajlásos nyújtásban a matracon">
+            <img class="pv" data-class="trx" data-src="../media/c3-class-trx.webp" data-srcset="../media/c3-class-trx-480.webp 480w, ../media/c3-class-trx.webp 720w" sizes="(min-width: 900px) 300px, 90vw" width="720" height="1281" alt="Egy férfi TRX szalagokba kapaszkodva, hátradőlve edz">
           </div>
           <div class="pk__txt">
             <p class="pk__tag" id="pkTag"></p>
@@ -113,7 +113,7 @@
     <section class="sec" id="edzok" aria-labelledby="edzok-t">
       <p class="eyebrow">[ 02 // EDZŐK ]</p>
       <h2 id="edzok-t" class="sec__t">Négy edző</h2>
-      <p class="sec__p">Válassz egy nevet, és megmutatjuk az edzőt. A videók illusztrációk, a koncepció szemléltetésére készültek.</p>
+      <p class="sec__p">Válassz egy nevet, és megmutatjuk az edzőt.</p>
       <div class="tr">
         <ul class="tr__list" id="trList">
           <li class="tr__li is-on" data-v="anna">
@@ -134,8 +134,7 @@
           </li>
         </ul>
         <div class="tr__stage" id="stage">
-          <video id="stageVid" muted loop playsinline preload="none" width="464" height="832" aria-label="Az edző bemutatkozó videója"></video>
-          <button type="button" class="tr__pp" id="stagePP" aria-label="Videó szüneteltetése"><i data-lucide="pause" class="icon"></i></button>
+          <img id="stageImg" class="tr__img" src="../media/c3-trainer-anna.webp" srcset="../media/c3-trainer-anna-480.webp 480w, ../media/c3-trainer-anna.webp 720w" sizes="(min-width: 900px) 336px, 240px" width="720" height="1281" loading="lazy" alt="Kovács Anna edző mosolyogva, karba tett kézzel áll a teremben">
         </div>
       </div>
     </section>
@@ -247,7 +246,7 @@
           </div>
           <p class="demo" id="demoNote" role="status" hidden>Koncepció weboldal: a közösségi gombok nem vezetnek sehová.</p>
         </div>
-        <figure class="loc__img"><img src="../media/c-gym.webp" width="1200" height="675" loading="lazy" alt="Az Erőtér terme: gépek és súlyzók hosszú, fényes teremben, nagy ablakokkal"></figure>
+        <figure class="loc__img"><img src="../media/c3-gym.webp" width="960" height="540" loading="lazy" alt="Bokszoló ütést mér a bokszzsákra a téglafalas teremben, a háttérben lámpák és vörös neon"></figure>
       </div>
     </section>
   </main>
@@ -256,6 +255,7 @@
     <p class="foot__logo">Erőtér</p>
     <p class="foot__c">Koncepció weboldal, a VarBro portfóliójához készült.</p>
     <a class="pill" href="https://varbro.pro" target="_blank" rel="noopener">Made by VarBro</a>
+    <p class="foot__legal">A képek illusztrációk, a koncepció szemléltetésére készültek.</p>
   </footer>
 </body>
 </html>

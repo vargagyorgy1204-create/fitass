@@ -58,13 +58,6 @@
       unlimited: [["Split kártya", "3 hónapra", 198000], ["Split kártya", "6 hónapra", 382000]],
     },
   };
-  const VIDEOS = {
-    anna:   { src: "../media/anna.mp4",   poster: "../media/anna-poster.webp",   who: "Kovács Anna" },
-    peter:  { src: "../media/peter.mp4",  poster: "../media/peter-poster.webp",  who: "Nagy Péter" },
-    reka:   { src: "../media/reka.mp4",   poster: "../media/reka-poster.webp",   who: "Szabó Réka" },
-    marton: { src: "../media/marton.mp4", poster: "../media/marton-poster.webp", who: "Tóth Márton" },
-  };
-
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ft = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
@@ -106,26 +99,35 @@
 
   /* ---- órák ---- */
 
-  /* ---- edzők (signature: név -> videó) ---- */
+  /* ---- edzők (signature: név -> fotó) ---- */
+  const TRAINERS = {
+    anna:   "Kovács Anna edző mosolyogva, karba tett kézzel áll a teremben",
+    peter:  "Nagy Péter edző egy bokszzsákra támaszkodva áll a teremben",
+    reka:   "Szabó Réka edző jógamatracot tart a karjában a teremben",
+    marton: "Tóth Márton edző a teremben áll, mellette TRX szalagok lógnak",
+  };
+  const trSrc = (v, small) => `../media/c3-trainer-${v}${small ? "-480" : ""}.webp`;
+  const trSet = (v) => `${trSrc(v, true)} 480w, ${trSrc(v)} 720w`;
   const list = $("#trList");
   const items = $$(".tr__li", list);
   const stage = $("#stage");
-  const vid = $("#stageVid");
-  const pp = $("#stagePP");
+  const img = $("#stageImg");
   const desktop = matchMedia("(min-width: 900px)");
+  const warmed = new Set(["anna"]);
   let activeV = "anna";
-  let seen = false;
   function mount() {
     const li = items.find((i) => i.dataset.v === activeV);
     const target = desktop.matches ? stage : $(".tr__slot", li);
-    if (vid.parentElement !== target) { target.append(vid, pp); }
+    if (img.parentElement !== target) target.append(img);
   }
-  function setPP(playing) {
-    pp.setAttribute("aria-label", playing ? "Videó szüneteltetése" : "Videó lejátszása");
-    pp.innerHTML = `<i data-lucide="${playing ? "pause" : "play"}" class="icon"></i>`;
-    icons();
+  function warm(v) { // betöltés szándékra (hover / fókusz / érintés)
+    if (warmed.has(v)) return;
+    warmed.add(v);
+    const i = new Image();
+    i.sizes = img.sizes; i.srcset = trSet(v); i.src = trSrc(v);
   }
-  function selectTrainer(v, userDriven) {
+  function selectTrainer(v) {
+    if (v === activeV) return;
     activeV = v;
     items.forEach((i) => {
       const on = i.dataset.v === v;
@@ -133,36 +135,31 @@
       $(".tr__btn", i).setAttribute("aria-pressed", String(on));
     });
     mount();
-    if (!seen && !userDriven) return;
-    const d = VIDEOS[v];
-    vid.setAttribute("aria-label", `${d.who} edző bemutatkozó videója`);
-    vid.poster = d.poster;
-    if (!vid.src.endsWith(d.src.replace("../", ""))) { vid.src = d.src; vid.preload = "metadata"; }
-    if (!reduce.matches) vid.play().catch(() => {}); else vid.pause();
+    img.loading = "eager";
+    img.alt = TRAINERS[v];
+    img.srcset = trSet(v);
+    img.src = trSrc(v);
+    img.classList.remove("is-in");
+    (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
+      if (activeV !== v) return;
+      void img.offsetWidth;
+      img.classList.add("is-in"); // lassú zoom + felfedés; mozgáscsökkentésnél a CSS kikapcsolja
+    });
   }
   items.forEach((li) => {
-    const b = $(".tr__btn", li);
-    b.addEventListener("click", () => selectTrainer(li.dataset.v, true));
-    b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && desktop.matches && activeV !== li.dataset.v) selectTrainer(li.dataset.v, true); });
+    const b = $(".tr__btn", li), v = li.dataset.v;
+    b.addEventListener("click", () => selectTrainer(v));
+    b.addEventListener("focus", () => warm(v));
+    b.addEventListener("pointerdown", () => warm(v));
+    b.addEventListener("pointerenter", (e) => { warm(v); if (e.pointerType === "mouse" && desktop.matches) selectTrainer(v); });
   });
-  pp.addEventListener("click", () => { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); });
-  vid.addEventListener("play", () => setPP(true));
-  vid.addEventListener("pause", () => setPP(false));
   desktop.addEventListener("change", mount);
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting && !seen) { seen = true; selectTrainer(activeV, true); }
-      else if (!en.isIntersecting && !vid.paused) vid.pause();
-      else if (en.isIntersecting && seen && vid.paused && !reduce.matches && !vid.dataset.manual) vid.play().catch(() => {});
-    }), { rootMargin: "300px 0px" });
-    io.observe($(".tr"));
-    pp.addEventListener("click", () => { vid.dataset.manual = vid.paused ? "1" : ""; });
-  }
   mount();
 
   /* ---- osztályválasztó (A konverziós motorja) ---- */
   const pkItems = $$(".pk__i");
   const pvs = $$(".pv");
+  const loadPv = (i) => { if (i.dataset.src && !i.getAttribute("src")) { i.srcset = i.dataset.srcset; i.src = i.dataset.src; } };
   let current = "functional";
   function whenText(s) {
     const { day } = budapestNow();
@@ -173,7 +170,7 @@
   function pick(cls) {
     current = cls;
     pkItems.forEach((b) => { const on = b.dataset.class === cls; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
-    pvs.forEach((i) => { if (i.dataset.src && !i.getAttribute("src")) i.src = i.dataset.src; i.classList.toggle("is-on", i.dataset.class === cls); });
+    pvs.forEach((i) => { loadPv(i); i.classList.toggle("is-on", i.dataset.class === cls); });
     const c = CLASSES[cls], n = nextSlot(cls);
     $("#pkTag").textContent = c.tag;
     $("#pkName").textContent = c.name;
@@ -190,8 +187,8 @@
   }
   pkItems.forEach((b) => b.addEventListener("click", () => pick(b.dataset.class)));
   $("#pkBook").addEventListener("click", () => setBooking(current, $("#pkBook").dataset.slot));
-  const warm = () => pvs.forEach((i) => { if (i.dataset.src && !i.getAttribute("src")) i.src = i.dataset.src; });
-  addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 2500)));
+  const warmPv = () => pvs.forEach(loadPv);
+  addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(warmPv, { timeout: 4000 }) : setTimeout(warmPv, 2500)));
 
   /* ---- órarend ---- */
   const board = $("#board");

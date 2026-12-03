@@ -47,3 +47,9 @@ A SEO pont (63) szándékosan alacsony: `noindex` van az oldalon, ezt a Lighthou
 - Szakaszok: [ 01 // ÓRÁK ] … [ 06 // HELYSZÍN ]; az apró piros szöveg világosabb pirosat (`#FF6A5C`, 5,8:1 a wine-on) használ, krémen sötét pirosat (`#A81F15`, 6,1:1).
 - Hang: végig tegező (meta, gombok, űrlap, hibaüzenetek, siker).
 - Lighthouse mobil: 92 / 90 / 91 (ebben a mérési körben a TBT ~350 ms), desktop 100.
+
+### C: új Canva vizuálok, edzőfotók videók helyett
+- Képek: `concepts/media/c3-*.webp` (q80, metaadat nélkül); eredeti JPG-k a `concepts/media/src/` mappában, ez git-ignorált.
+- A videók kikerültek a C-ből (a/ és b/ még használja a régi videókat/posztereket, ezért a fájlok maradtak).
+- Lighthouse mobil (3 futás): 93 / 95 / 93, desktop 100; akadálymentesség 100; CLS 0. Átvitt méret: ~700 KB (ebből ~760 KB tömörítetlen Lucide a CDN-ről), a saját fájlok ~430 KB.
+- Képernyőképek: `c3-*.png`.
