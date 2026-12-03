@@ -7,12 +7,12 @@
   <meta name="format-detection" content="telephone=no, email=no">
   <meta name="theme-color" content="#2A0B0E">
   <title>Erőtér – edzőterem Budapesten, ingyenes próbaedzés</title>
-  <meta name="description" content="Erőtér: hat edzésforma, négy edző, egy terem Budapest IX. kerületében. Válasszon órát, nézze meg a heti órarendet, és foglaljon ingyenes próbaedzést.">
+  <meta name="description" content="Erőtér: hat edzésforma, négy edző, egy terem Budapest IX. kerületében. Válassz órát, nézd meg a heti órarendet, és foglalj ingyenes próbaedzést.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="hu_HU">
   <meta property="og:site_name" content="Erőtér">
   <meta property="og:title" content="Erőtér – edzőterem Budapesten">
-  <meta property="og:description" content="Hat edzésforma, négy edző, egy terem. Foglaljon ingyenes próbaedzést.">
+  <meta property="og:description" content="Hat edzésforma, négy edző, egy terem. Foglalj ingyenes próbaedzést.">
   <link rel="preload" href="fonts/bigshoulders-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bigshoulders-900-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,7 +72,8 @@
 
     <!-- CLASS PICKER -->
     <section class="sec sec--wine pk" id="orak" aria-labelledby="orak-t">
-      <h2 id="orak-t" class="sec__t">Válasszon órát</h2>
+      <p class="eyebrow">[ 01 // ÓRÁK ]</p>
+      <h2 id="orak-t" class="sec__t">Válassz órát</h2>
       <div class="pk__grid">
         <div class="pk__list" role="group" aria-label="Edzésforma kiválasztása" id="pkList">
           <button type="button" class="pk__i" data-class="yoga" aria-pressed="false">Yoga flow</button>
@@ -92,9 +93,15 @@
             <img class="pv" data-class="trx" data-src="../media/c-trx.webp" width="720" height="1280" alt="Tóth Márton edző a teremben állva">
           </div>
           <div class="pk__txt">
+            <p class="pk__tag" id="pkTag"></p>
             <h3 id="pkName">Functional Training</h3>
             <p id="pkDesc"></p>
             <p class="pk__who" id="pkWho"></p>
+            <dl class="facts">
+              <div><dt>Időtartam</dt><dd id="pkDur">–</dd></div>
+              <div><dt>Szint</dt><dd id="pkLvl">–</dd></div>
+              <div><dt>Intenzitás</dt><dd><span class="meter" id="pkInt" role="img"></span></dd></div>
+            </dl>
             <p class="pk__next"><i data-lucide="timer" class="icon"></i><span>Legközelebb: <strong id="pkWhen">–</strong></span></p>
             <button type="button" class="btn btn--red" id="pkBook"><i data-lucide="calendar-check" class="icon"></i>Ezt foglalom</button>
           </div>
@@ -104,8 +111,9 @@
 
     <!-- TRAINERS -->
     <section class="sec" id="edzok" aria-labelledby="edzok-t">
+      <p class="eyebrow">[ 02 // EDZŐK ]</p>
       <h2 id="edzok-t" class="sec__t">Négy edző</h2>
-      <p class="sec__p">Válasszon nevet, és megmutatjuk az edzőt. A videók illusztrációk, a koncepció szemléltetésére készültek.</p>
+      <p class="sec__p">Válassz egy nevet, és megmutatjuk az edzőt. A videók illusztrációk, a koncepció szemléltetésére készültek.</p>
       <div class="tr">
         <ul class="tr__list" id="trList">
           <li class="tr__li is-on" data-v="anna">
@@ -134,8 +142,9 @@
 
     <!-- SCHEDULE -->
     <section class="sec sec--wine" id="orarend" aria-labelledby="orarend-t">
+      <p class="eyebrow">[ 03 // ÓRAREND ]</p>
       <h2 id="orarend-t" class="sec__t">Heti órarend</h2>
-      <p class="sec__p">Koncepció órarend. Egy időpontra kattintva az űrlap előtölti a foglalást.</p>
+      <p class="sec__p">Koncepció órarend. Kattints egy időpontra, és az űrlap előtölti a foglalást.</p>
       <div class="board" id="board"></div>
     </section>
 
@@ -147,6 +156,7 @@
 
     <!-- PRICES -->
     <section class="sec" id="arak" aria-labelledby="arak-t">
+      <p class="eyebrow">[ 04 // ÁRAK ]</p>
       <h2 id="arak-t" class="sec__t">Árak</h2>
       <div class="tabs" role="tablist" aria-label="Edzéstípus" id="planTabs"></div>
       <div class="ledger" id="ledger" role="tabpanel" aria-live="polite"></div>
@@ -156,8 +166,9 @@
     <section class="book" id="probaedzes" aria-labelledby="book-t">
       <div class="book__grid">
         <div class="book__side">
-          <h2 id="book-t">Ingyenes próbaedzés</h2>
-          <p class="book__p">Töltse ki az űrlapot, és visszahívjuk. Koncepció weboldal: az adatokat nem küldjük el.</p>
+          <p class="eyebrow eyebrow--cream">[ 05 // PRÓBAEDZÉS ]</p>
+          <h2 id="book-t">Foglald le az ingyenes próbaedzést</h2>
+          <p class="book__p">Töltsd ki az űrlapot, és visszahívunk. Koncepció weboldal: az adatokat nem küldjük el.</p>
           <aside class="sum" aria-label="A választott óra">
             <p class="sum__l">A választott óra</p>
             <p class="sum__main" id="sumClass">Functional Training</p>
@@ -169,17 +180,17 @@
           <form id="bookForm" novalidate>
             <div class="f">
               <label for="f-name">Teljes név</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required pattern="[^\d\s]{2,}(\s+[^\d\s]{2,})+" data-err="Kérjük, adja meg a teljes nevét (vezeték- és keresztnév).">
+              <input id="f-name" name="name" type="text" autocomplete="name" required pattern="[^\d\s]{2,}(\s+[^\d\s]{2,})+" data-err="Add meg a teljes neved (vezeték- és keresztnév).">
               <p class="e" id="f-name-e" hidden></p>
             </div>
             <div class="f">
               <label for="f-phone">Telefonszám</label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+36 30 000 0000" pattern="(\+36|06)[\s\-]?(20|30|31|50|70)[\s\-]?\d{3}[\s\-]?\d{4}" data-err="Kérjük, magyar mobilszámot adjon meg, például +36 30 000 0000.">
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+36 30 000 0000" pattern="(\+36|06)[\s\-]?(20|30|31|50|70)[\s\-]?\d{3}[\s\-]?\d{4}" data-err="Magyar mobilszámot adj meg, például +36 30 000 0000.">
               <p class="e" id="f-phone-e" hidden></p>
             </div>
             <div class="f">
               <label for="f-mail">E-mail-cím</label>
-              <input id="f-mail" name="mail" type="email" autocomplete="email" required data-err="Kérjük, érvényes e-mail-címet adjon meg, például nev@pelda.hu.">
+              <input id="f-mail" name="mail" type="email" autocomplete="email" required data-err="Érvényes e-mail-címet adj meg, például nev@pelda.hu.">
               <p class="e" id="f-mail-e" hidden></p>
             </div>
             <fieldset class="f f--set">
@@ -189,13 +200,13 @@
             </fieldset>
             <div class="f">
               <label for="f-slot">Időpont</label>
-              <select id="f-slot" name="slot" required data-err="Kérjük, válasszon időpontot.">
-                <option value="">Először az edzésformát válassza</option>
+              <select id="f-slot" name="slot" required data-err="Válassz időpontot.">
+                <option value="">Először az edzésformát válaszd ki</option>
               </select>
               <p class="e" id="f-slot-e" hidden></p>
             </div>
             <div class="f f--check">
-              <input id="f-ok" name="ok" type="checkbox" required data-err="A jelentkezéshez el kell fogadnia az adatkezelési tájékoztatót.">
+              <input id="f-ok" name="ok" type="checkbox" required data-err="A jelentkezéshez el kell fogadnod az adatkezelési tájékoztatót.">
               <label for="f-ok">Elfogadom az adatkezelési tájékoztatót (demó: valódi dokumentum nincs).</label>
               <p class="e" id="f-ok-e" hidden></p>
             </div>
@@ -207,7 +218,7 @@
             <i data-lucide="circle-check" class="icon icon--xl"></i>
             <h3 id="doneTitle">Rendben!</h3>
             <p id="doneText"></p>
-            <p class="done__demo">Koncepció weboldal: az adatait nem továbbítottuk és nem tároltuk.</p>
+            <p class="done__demo">Koncepció weboldal: az adataidat nem továbbítottuk és nem tároltuk.</p>
             <button type="button" class="btn btn--ink" id="again">Új jelentkezés</button>
           </div>
         </div>
@@ -216,6 +227,7 @@
 
     <!-- LOCATION -->
     <section class="sec sec--wine" id="helyszin" aria-labelledby="hely-t">
+      <p class="eyebrow">[ 06 // HELYSZÍN ]</p>
       <h2 id="hely-t" class="sec__t">Helyszín</h2>
       <div class="loc">
         <div class="loc__main">

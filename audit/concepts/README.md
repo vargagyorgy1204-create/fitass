@@ -41,3 +41,9 @@ A SEO pont (63) szándékosan alacsony: `noindex` van az oldalon, ezt a Lighthou
 - Motion: tiszta CSS (keyframes + `animation-timeline: scroll()`), nincs GSAP/Lenis; mágneses CTA ~12 sor JS. `prefers-reduced-motion` alatt minden végállapotban jelenik meg.
 - Lighthouse mobil (6 futás): 99, 72 (gépi zaj, TBT 1,8 s), 91, 99, 93, 99; desktop 99–100; CLS 0.
 - Képek: `c-motion-*.png` (betöltés, scrub, reduced-motion, mobil).
+
+### C: osztályadatok, szakaszszámozás, tegező hang
+- Picker: címke, időtartam, szint, 5 szegmenses intenzitásmérő (`aria-label="Intenzitás: x/5"`); hover/fókusz: piros él + 1,04-es kép-zoom (mozgáscsökkentésnél nincs zoom).
+- Szakaszok: [ 01 // ÓRÁK ] … [ 06 // HELYSZÍN ]; az apró piros szöveg világosabb pirosat (`#FF6A5C`, 5,8:1 a wine-on) használ, krémen sötét pirosat (`#A81F15`, 6,1:1).
+- Hang: végig tegező (meta, gombok, űrlap, hibaüzenetek, siker).
+- Lighthouse mobil: 92 / 90 / 91 (ebben a mérési körben a TBT ~350 ms), desktop 100.

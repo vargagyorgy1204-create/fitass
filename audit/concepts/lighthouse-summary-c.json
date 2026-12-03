@@ -4,14 +4,14 @@
   "a11y": 100,
   "bp": 100,
   "seo": 63,
-  "LCP": "1.5 s",
+  "LCP": "1.6 s",
   "CLS": "0",
   "TBT": "360 ms",
-  "FCP": "1.5 s",
-  "bytes": "Total size was 429 KiB",
+  "FCP": "1.6 s",
+  "bytes": "Total size was 431 KiB",
   "failing": [
    "total-blocking-time(0.72)",
-   "max-potential-fid(0.29)",
+   "max-potential-fid(0.25)",
    "mainthread-work-breakdown(0)",
    "unminified-javascript(0.5)",
    "is-crawlable(0)",
@@ -28,16 +28,17 @@
   "seo": 63,
   "LCP": "0.5 s",
   "CLS": "0",
-  "TBT": "0 ms",
-  "FCP": "0.4 s",
-  "bytes": "Total size was 491 KiB",
+  "TBT": "20 ms",
+  "FCP": "0.5 s",
+  "bytes": "Total size was 493 KiB",
   "failing": [
    "unminified-javascript(0.5)",
    "is-crawlable(0)",
    "cache-insight(0)",
    "document-latency-insight(0.5)",
+   "image-delivery-insight(0.5)",
    "network-dependency-tree-insight(0)",
-   "render-blocking-insight(0.5)"
+   "render-blocking-insight(0)"
   ]
  }
 }

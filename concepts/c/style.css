@@ -7,7 +7,7 @@
 
 /* Erőtér — Concept C: hibrid (B tipográfia + A konverziós motor), oxblood paletta */
 :root{
-  --ox:#2A0B0E; --wine:#3D1116; --red:#E63A2E; --cream:#F3E9DA; --ink:#130406; --mute:#DCCDB8; --bad:#9B1C1C;
+  --ox:#2A0B0E; --wine:#3D1116; --red:#E63A2E; --cream:#F3E9DA; --ink:#130406; --mute:#DCCDB8; --bad:#9B1C1C; --red-text:#FF6A5C; --red-on-cream:#A81F15; --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   --f-d:"BigShoulders","Arial Narrow",Impact,sans-serif; --f-b:"Grotesk",system-ui,Arial,sans-serif;
   --gut:clamp(1rem,4vw,3rem); --bar:60px;
 }
@@ -114,18 +114,32 @@ button,input,select{font:inherit;color:inherit}
 .sec__t{font:900 clamp(3.4rem,13vw,10rem)/.92 var(--f-d);text-transform:uppercase;margin-bottom:1.6rem;letter-spacing:-.01em}
 .sec__p{max-width:36rem;margin:-.6rem 0 2rem;color:var(--mute)}
 
+/* eyebrow */
+.eyebrow{font:700 .9rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red-text);margin-bottom:1rem}
+.eyebrow--cream{color:var(--red-on-cream)}
+
 /* picker */
-.pk .sec__t{font-size:clamp(3rem,9vw,7rem)}
+.pk .sec__t{font-size:clamp(3rem,6.2vw,5.2rem)}
 .pk__grid{display:grid;gap:1.4rem}
 .pk__list{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .pk__i{min-height:64px;padding:.4rem .9rem;border:2px solid var(--cream);background:transparent;text-align:left;cursor:pointer;font:900 clamp(1.5rem,6vw,2rem)/1 var(--f-d);text-transform:uppercase;transition:background .15s,color .15s}
-.pk__i:hover{background:#ffffff1a}
+.pk__i:hover,.pk__i:focus-visible{background:#ffffff1a;box-shadow:inset 6px 0 0 var(--red)}
+.pk__i.is-on:hover,.pk__i.is-on:focus-visible{box-shadow:inset 6px 0 0 var(--cream)}
+.pv{transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pk__grid:has(.pk__i:is(:hover,:focus-visible)) .pv.is-on{transform:scale(1.04)}
 .pk__i.is-on{background:var(--red);color:var(--ink);border-color:var(--red)}
 .pk__card{background:var(--ox);border:2px solid var(--cream)}
 .pk__photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ox)}
-.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;opacity:0;transition:opacity .45s}
+.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transition:opacity .45s}
 .pv.is-on{opacity:1}
 .pk__txt{padding:1.1rem 1.2rem 1.4rem;display:grid;gap:.6rem;justify-items:start}
+.pk__tag{font:700 .85rem/1.2 var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--red-text)!important}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;border-block:1px solid #F3E9DA55;padding:.7rem 0;width:100%;margin:.2rem 0}
+.facts dt{font:700 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:.3rem}
+.facts dd{margin:0;font:800 1.25rem/1.1 var(--f-d);text-transform:uppercase;letter-spacing:.03em;min-height:1.4rem;display:flex;align-items:center}
+.meter{display:inline-flex;gap:3px}
+.meter i{width:1.05rem;height:.75rem;border:1px solid var(--cream);display:block}
+.meter i.on{background:var(--red);border-color:var(--red)}
 .pk__txt h3{font:900 clamp(2.3rem,7vw,3.6rem)/.95 var(--f-d);text-transform:uppercase}
 .pk__txt p{max-width:34rem;color:var(--mute)}
 .pk__who{font-weight:700;color:var(--cream)!important}
@@ -137,8 +151,8 @@ button,input,select{font:inherit;color:inherit}
   .pk__i{border:0;border-bottom:2px solid var(--cream);font-size:clamp(2.4rem,4.4vw,4rem);padding:.2rem 1rem;min-height:72px;display:flex;align-items:center}
   .pk__i.is-on{border-color:var(--red)}
   .pk__card{position:sticky;top:calc(var(--bar) + 1rem)}
-  .pk__photo{aspect-ratio:auto;height:28vh;min-height:210px;width:100%}
-  .pk__txt{padding:1.2rem 1.4rem 1.5rem}
+  .pk__photo{aspect-ratio:auto;height:19vh;min-height:150px;width:100%}
+  .pk__txt{padding:1rem 1.4rem 1.2rem;gap:.45rem}
 }
 
 /* trainers */
@@ -205,7 +219,7 @@ button,input,select{font:inherit;color:inherit}
 /* booking (cream) */
 .book{background:var(--cream);color:var(--ink);padding:clamp(3.2rem,8vw,6.5rem) var(--gut)}
 .book__grid{display:grid;gap:2rem;max-width:1200px}
-.book h2{font:900 clamp(3.4rem,12vw,8rem)/.92 var(--f-d);text-transform:uppercase;margin-bottom:1.2rem}
+.book h2{font:900 clamp(2.8rem,8.4vw,5.6rem)/.95 var(--f-d);text-transform:uppercase;margin-bottom:1.2rem}
 .book__p{margin-bottom:1.4rem;max-width:34rem;font-weight:500}
 .sum{background:var(--wine);color:var(--cream);padding:1.1rem 1.2rem;display:grid;gap:.15rem;border-left:8px solid var(--red)}
 .sum__l{color:var(--mute);font-size:.92rem}
@@ -260,6 +274,7 @@ button,input,select{font:inherit;color:inherit}
 .pill:hover{background:var(--red);color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){
+  .pk__grid:has(.pk__i:is(:hover,:focus-visible)) .pv.is-on{transform:none!important}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }

@@ -3,12 +3,12 @@
   "use strict";
 
   const CLASSES = {
-    yoga:       { name: "Yoga flow",          trainers: "Szabó Réka",  desc: "Dinamikus gyakorlat, ahol egyik ászanából a másikba áramlunk. Fejleszti a mobilitást, javítja a fókuszt, és segít a stressz oldásában." },
-    functional: { name: "Functional Training", trainers: "Tóth Márton", desc: "Teljes testet megdolgoztató tréning, amely a stabilitásra, az állóképességre és az erőre épít. Hatékony és változatos edzés a hétköznapi teljesítményhez." },
-    upper:      { name: "Upper Body",         trainers: "Nagy Péter",  desc: "A váll, a hát, a mellkas és a kar célzott fejlesztése progresszív terheléssel. Az intenzitás kezdőknek és haladóknak is személyre szabható." },
-    boxing:     { name: "Boxing",             trainers: "Nagy Péter",  desc: "Ütéskombinációk, lábmunka és erőnléti blokkok. Kezdőknek és haladóknak: a technika és a dinamika együtt fejlődik, a koordináció és a reakcióidő mellett." },
-    stretching: { name: "Stretching",         trainers: "Kovács Anna, Szabó Réka", desc: "Fókusz a mobilitáson, a testtartáson és az izomegyensúlyon. A célzott nyújtások javítják a mozgástartományt és támogatják a regenerációt." },
-    trx:        { name: "TRX",                trainers: "Tóth Márton", desc: "Teljes test edzés TRX szalaggal, saját testsúllyal és kontrollal. A törzsizomzat aktiválására épül, egyszerre fejleszti az erőt és az egyensúlyt, alacsony ízületi terheléssel." },
+    yoga:       { name: "Yoga flow",           trainers: "Szabó Réka", tag: "Mozgás & légzés", dur: "60 perc", lvl: "Minden szint", int: 2, desc: "Dinamikus gyakorlat, ahol egyik ászanából a másikba áramlunk. Fejleszti a mobilitást, javítja a fókuszt, és segít a stressz oldásában." },
+    functional: { name: "Functional Training", trainers: "Tóth Márton", tag: "Erő & állóképesség", dur: "60 perc", lvl: "Minden szint", int: 4, desc: "Teljes testet megdolgoztató tréning, amely a stabilitásra, az állóképességre és az erőre épít. Hatékony és változatos edzés a hétköznapi teljesítményhez." },
+    upper:      { name: "Upper Body",          trainers: "Nagy Péter", tag: "Váll, hát, mellkas, kar", dur: "45 perc", lvl: "Haladó", int: 4, desc: "A váll, a hát, a mellkas és a kar célzott fejlesztése progresszív terheléssel. Haladó szintű óra, az edző a terhelést mégis hozzád igazítja." },
+    boxing:     { name: "Boxing",              trainers: "Nagy Péter", tag: "Küzdősport & kondíció", dur: "60 perc", lvl: "Minden szint", int: 5, desc: "Ütéskombinációk, lábmunka és erőnléti blokkok. Kezdőknek és haladóknak: a technika és a dinamika együtt fejlődik, a koordináció és a reakcióidő mellett." },
+    stretching: { name: "Stretching",          trainers: "Kovács Anna, Szabó Réka", tag: "Mobilitás & regeneráció", dur: "45 perc", lvl: "Kezdő", int: 1, desc: "Fókusz a mobilitáson, a testtartáson és az izomegyensúlyon. A célzott nyújtások javítják a mozgástartományt és támogatják a regenerációt." },
+    trx:        { name: "TRX",                 trainers: "Tóth Márton", tag: "Saját testsúly, kontroll", dur: "45 perc", lvl: "Minden szint", int: 3, desc: "Teljes test edzés TRX szalaggal, saját testsúllyal és kontrollal. A törzsizomzat aktiválására épül, egyszerre fejleszti az erőt és az egyensúlyt, alacsony ízületi terheléssel." },
   };
   const DAYS = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"];
   const SCHEDULE = [
@@ -175,6 +175,13 @@
     pkItems.forEach((b) => { const on = b.dataset.class === cls; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
     pvs.forEach((i) => { if (i.dataset.src && !i.getAttribute("src")) i.src = i.dataset.src; i.classList.toggle("is-on", i.dataset.class === cls); });
     const c = CLASSES[cls], n = nextSlot(cls);
+    $("#pkTag").textContent = c.tag;
+    $("#pkName").textContent = c.name;
+    $("#pkDur").textContent = c.dur;
+    $("#pkLvl").textContent = c.lvl;
+    const m = $("#pkInt");
+    m.setAttribute("aria-label", `Intenzitás: ${c.int}/5`);
+    m.innerHTML = [1, 2, 3, 4, 5].map((i) => `<i class="${i <= c.int ? "on" : ""}"></i>`).join("");
     $("#pkName").textContent = c.name;
     $("#pkDesc").textContent = c.desc;
     $("#pkWho").textContent = `Edző: ${c.trainers}`;
@@ -218,7 +225,7 @@
   function renderPrices() {
     $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.plan === plan)));
     const p = PLANS[plan];
-    let h = row("Első próbaedzés", "Foglaljon az alábbi űrlapon", "Ingyenes", "lr--free");
+    let h = row("Első próbaedzés", "Foglalj az alábbi űrlapon", "Ingyenes", "lr--free");
     p.items.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
     h += `<h3 class="lr__h">${p.unlimitedTitle}</h3>`;
     p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
@@ -239,8 +246,8 @@
   const chosen = () => (radioEls.find((r) => r.checked) || {}).value || "";
   function fillSlots(cls, selected) {
     fSlot.length = 1;
-    if (!cls) { fSlot.options[0].text = "Először az edzésformát válassza"; return; }
-    fSlot.options[0].text = "Válasszon időpontot…";
+    if (!cls) { fSlot.options[0].text = "Először az edzésformát válaszd ki"; return; }
+    fSlot.options[0].text = "Válassz időpontot…";
     SCHEDULE.filter((s) => s[2] === cls).forEach((s) => fSlot.add(new Option(`${DAYS[s[0]].toLowerCase()} ${s[1]} – ${s[3]}`, slotKey(s))));
     fSlot.value = selected || "";
   }
@@ -288,18 +295,18 @@
     textFields.forEach((el) => { touched.add(el); if (!check(el, true) && !first) first = el; });
     const classOk = !!chosen();
     const ce = $("#f-class-e");
-    ce.hidden = classOk; ce.textContent = classOk ? "" : "Kérjük, válasszon edzésformát.";
+    ce.hidden = classOk; ce.textContent = classOk ? "" : "Válassz edzésformát.";
     if (!classOk) first = radioEls[0];
     // az edzésforma mező a DOM-ban a név és telefon után, az időpont előtt van
     if (first) {
-      note.hidden = false; note.textContent = "Kérjük, javítsa a megjelölt mezőket.";
+      note.hidden = false; note.textContent = "Javítsd a megjelölt mezőket.";
       first.focus();
       return;
     }
     note.hidden = true;
     const [when, who] = fSlot.selectedOptions[0].text.split(" – ");
     $("#doneTitle").textContent = `Rendben, ${$("#f-name").value}!`;
-    $("#doneText").textContent = `${CLASSES[chosen()].name} próbaedzés: ${when}, edző: ${who}. A megadott telefonszámon hamarosan visszahívjuk.`;
+    $("#doneText").textContent = `${CLASSES[chosen()].name} próbaedzés: ${when}, edző: ${who}. A megadott telefonszámon hamarosan visszahívunk.`;
     form.hidden = true; const d = $("#done"); d.hidden = false; d.focus();
   });
   $("#again").addEventListener("click", () => {
