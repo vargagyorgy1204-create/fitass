@@ -23,9 +23,13 @@ first-load weight.
 
 - One gym in Budapest: Erőtér, IX. kerület, Vasöntő utca 7. (invented address).
 - Informal Hungarian ("te"), sentence case. No "Ön" forms.
-- Palette: oxblood `#2A0B0E`, wine `#3D1116`, signal red `#E63A2E`, cream `#F3E9DA`, ink `#130406`,
-  mute `#DCCDB8`. Red is for buttons and large type only; small red text uses `#FF6A5C` (on dark) or
-  `#A81F15` (on cream).
+- Palette ("more energy"): near-black base `#120708` (`--ox`), dark wine surface `#1E0C0E` (`--wine`),
+  signal red `#FF3B2F` (`--red`), cream `#F3E9DA`, ink `#130406` (text on red/cream), mute `#DCCDB8`.
+  Small red text on dark uses `#FF5A4E` (`--red-text`), on cream `#B3170D`, errors `#9B1C1C`.
+  Neon: a glowing red strip under the header and thin glowing section dividers, glow on the primary
+  CTA hover/focus and on the active picker item / filter (box-shadow, keep to 3-4 glowing things in view).
+- Section rhythm: hero (base) > picker (surface) > red band > trainers (base) > schedule (surface) >
+  red band "Az első alkalom ingyenes." > prices (base) > booking (cream) > location (surface) > footer.
 - Fonts (self-hosted woff2, latin + latin-ext in `fonts/`): Big Shoulders Display 800/900 (display),
   Space Grotesk (text).
 - Icons: inline SVG copied from `lucide-static` (stroke 1.75, `currentColor`, `aria-hidden`). No icon script.
