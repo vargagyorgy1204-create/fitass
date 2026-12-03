@@ -27,3 +27,12 @@ A SEO pont (63) szándékosan alacsony: `noindex` van az oldalon, ezt a Lighthou
 
 ## Képernyőképek
 `{a|b}-{1440x900|390x844}-{hero|trainers|prices|booking|booking-errors|booking-success}.png`
+
+## C: Erőtér (B + A hibrid, oxblood paletta)
+- Márka: Erőtér. Cím: Budapest, IX. kerület, Vasöntő utca 7. (kitalált). Telefon és e-mail kitalált (`+36 30 000 0000`, `info@erotter.example`).
+- Paletta: oxblood `#2A0B0E`, wine `#3D1116`, signal red `#E63A2E`, cream `#F3E9DA`, ink `#130406`.
+- Betűk: Big Shoulders Display 900/800 + Space Grotesk, saját tárhelyről.
+- Signature: osztályválasztó (kép, következő időpont, edző, előtöltött foglalás) + edzőnév-lista videóval.
+- Lighthouse (3 futás): mobil 94 / 98 / 95, desktop 100; akadálymentesség 100; bevált gyakorlatok 100.
+- Kontraszt: lásd a jelentést; a piros csak gombokon (ink szöveggel, 4,78:1), nagy címeken és kiemeléseken szerepel.
+- Képernyőképek: `c-{1440x900|390x844}-{hero|picker|booking-prefilled|trainers|prices|booking-errors|booking-success}.png`

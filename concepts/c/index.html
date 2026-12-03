@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="format-detection" content="telephone=no, email=no">
+  <meta name="theme-color" content="#2A0B0E">
+  <title>Erőtér – edzőterem Budapesten, ingyenes próbaedzés</title>
+  <meta name="description" content="Erőtér: hat edzésforma, négy edző, egy terem Budapest IX. kerületében. Válasszon órát, nézze meg a heti órarendet, és foglaljon ingyenes próbaedzést.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="Erőtér">
+  <meta property="og:title" content="Erőtér – edzőterem Budapesten">
+  <meta property="og:description" content="Hat edzésforma, négy edző, egy terem. Foglaljon ingyenes próbaedzést.">
+  <link rel="preload" href="fonts/bigshoulders-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bigshoulders-900-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="../media/c-functional.webp" type="image/webp" fetchpriority="high" media="(max-width: 899px)">
+  <link rel="preload" as="image" href="../media/c-hero-1080.webp" type="image/webp" fetchpriority="high" media="(min-width: 900px)">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ugrás a tartalomhoz</a>
+
+  <header class="bar">
+    <a class="bar__logo" href="#main" aria-label="Erőtér – kezdőlap">Erőtér</a>
+    <a class="bar__cta" href="#probaedzes">Ingyenes próbaedzés</a>
+    <button class="bar__menu" type="button" id="menuOpen" aria-haspopup="dialog" aria-label="Menü megnyitása"><i data-lucide="menu" class="icon"></i></button>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menü">
+    <button class="menu__close" type="button" id="menuClose" aria-label="Menü bezárása"><i data-lucide="x" class="icon"></i></button>
+    <nav aria-label="Fő navigáció">
+      <a href="#orak">Órák</a>
+      <a href="#edzok">Edzők</a>
+      <a href="#orarend">Órarend</a>
+      <a href="#arak">Árak</a>
+      <a href="#probaedzes">Próbaedzés</a>
+      <a href="#helyszin">Helyszín</a>
+    </nav>
+  </dialog>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="h1">
+      <picture class="hero__pic">
+        <source media="(min-width: 900px)" srcset="../media/c-hero-1080.webp" type="image/webp">
+        <img src="../media/c-functional.webp" width="720" height="1280" alt="Edzés harci kötéllel az Erőtér funkcionális zónájában, sötét, vörös tónusú fényben" fetchpriority="high">
+      </picture>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__in">
+        <h1 id="h1" class="hero__word" aria-label="Erőtér"><span aria-hidden="true">E</span><span aria-hidden="true">R</span><span aria-hidden="true">Ő</span><span aria-hidden="true">T</span><span aria-hidden="true">É</span><span aria-hidden="true">R</span></h1>
+        <p class="hero__lead">Itt van helye az erődnek.</p>
+        <p class="hero__sub">Edzőterem Budapest IX. kerületében: hat edzésforma, négy edző, első alkalom ingyen.</p>
+        <p class="hero__status"><i data-lucide="door-open" class="icon"></i><span id="openNow">Nyitvatartás: hétfő–péntek 7:30–21:00</span></p>
+        <div class="hero__btns">
+          <a class="btn btn--red" href="#probaedzes"><i data-lucide="calendar-check" class="icon"></i>Ingyenes próbaedzés</a>
+          <a class="btn btn--line" href="#orarend"><i data-lucide="calendar-days" class="icon"></i>Heti órarend</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASS PICKER -->
+    <section class="sec sec--wine pk" id="orak" aria-labelledby="orak-t">
+      <h2 id="orak-t" class="sec__t">Válasszon órát</h2>
+      <div class="pk__grid">
+        <div class="pk__list" role="group" aria-label="Edzésforma kiválasztása" id="pkList">
+          <button type="button" class="pk__i" data-class="yoga" aria-pressed="false">Yoga flow</button>
+          <button type="button" class="pk__i is-on" data-class="functional" aria-pressed="true">Functional Training</button>
+          <button type="button" class="pk__i" data-class="upper" aria-pressed="false">Upper Body</button>
+          <button type="button" class="pk__i" data-class="boxing" aria-pressed="false">Boxing</button>
+          <button type="button" class="pk__i" data-class="stretching" aria-pressed="false">Stretching</button>
+          <button type="button" class="pk__i" data-class="trx" aria-pressed="false">TRX</button>
+        </div>
+        <article class="pk__card" aria-live="polite">
+          <div class="pk__photo">
+            <img class="pv is-on" data-class="functional" src="../media/c-functional.webp" width="720" height="1280" loading="lazy" alt="Vendég harci kötéllel edz">
+            <img class="pv" data-class="yoga" data-src="../media/c-yoga.webp" width="720" height="1280" alt="Vendég nyújtó jógapózban, felfelé nyúló karral">
+            <img class="pv" data-class="upper" data-src="../media/c-upper.webp" width="720" height="1280" alt="Edző karikákon függeszkedik">
+            <img class="pv" data-class="boxing" data-src="../media/c-boxing.webp" width="720" height="1280" alt="Nagy Péter edző a teremben állva">
+            <img class="pv" data-class="stretching" data-src="../media/c-stretching.webp" width="720" height="1280" alt="Kovács Anna edző a teremben állva">
+            <img class="pv" data-class="trx" data-src="../media/c-trx.webp" width="720" height="1280" alt="Tóth Márton edző a teremben állva">
+          </div>
+          <div class="pk__txt">
+            <h3 id="pkName">Functional Training</h3>
+            <p id="pkDesc"></p>
+            <p class="pk__who" id="pkWho"></p>
+            <p class="pk__next"><i data-lucide="timer" class="icon"></i><span>Legközelebb: <strong id="pkWhen">–</strong></span></p>
+            <button type="button" class="btn btn--red" id="pkBook"><i data-lucide="calendar-check" class="icon"></i>Ezt foglalom</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRAINERS -->
+    <section class="sec" id="edzok" aria-labelledby="edzok-t">
+      <h2 id="edzok-t" class="sec__t">Négy edző</h2>
+      <p class="sec__p">Válasszon nevet, és megmutatjuk az edzőt. A videók illusztrációk, a koncepció szemléltetésére készültek.</p>
+      <div class="tr">
+        <ul class="tr__list" id="trList">
+          <li class="tr__li is-on" data-v="anna">
+            <button type="button" class="tr__btn" aria-pressed="true">Kovács Anna</button>
+            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Stretching</p><p>Mozgásterapeuta háttérrel dolgozik. Óráin a mobilitás, a testtudat és a sérülésmegelőzés kap főszerepet.</p></div>
+          </li>
+          <li class="tr__li" data-v="peter">
+            <button type="button" class="tr__btn" aria-pressed="false">Nagy Péter</button>
+            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Boxing, Upper Body</p><p>Versenyzői múlttal érkezett. Energikus óráin a technika, az állóképesség és a mentális fókusz együtt fejlődik.</p></div>
+          </li>
+          <li class="tr__li" data-v="reka">
+            <button type="button" class="tr__btn" aria-pressed="false">Szabó Réka</button>
+            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Yoga flow, Stretching</p><p>Óráit a dinamikus flow és a tudatos légzés egyensúlyára építi, hogy mindenki fókuszáltabban távozzon.</p></div>
+          </li>
+          <li class="tr__li" data-v="marton">
+            <button type="button" class="tr__btn" aria-pressed="false">Tóth Márton</button>
+            <div class="tr__panel"><div class="tr__slot"></div><p class="tr__role">Functional Training, TRX</p><p>Erőnléti specialista, aki a mozgásminták pontos kivitelezésére figyel. Órái intenzívek, mégis jól skálázhatók.</p></div>
+          </li>
+        </ul>
+        <div class="tr__stage" id="stage">
+          <video id="stageVid" muted loop playsinline preload="none" width="464" height="832" aria-label="Az edző bemutatkozó videója"></video>
+          <button type="button" class="tr__pp" id="stagePP" aria-label="Videó szüneteltetése"><i data-lucide="pause" class="icon"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="sec sec--wine" id="orarend" aria-labelledby="orarend-t">
+      <h2 id="orarend-t" class="sec__t">Heti órarend</h2>
+      <p class="sec__p">Koncepció órarend. Egy időpontra kattintva az űrlap előtölti a foglalást.</p>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- RED BAND -->
+    <section class="band" aria-labelledby="band-t">
+      <h2 id="band-t">Az első alkalom ingyenes.</h2>
+      <a class="btn btn--ink" href="#probaedzes"><i data-lucide="calendar-check" class="icon"></i>Próbaedzést kérek</a>
+    </section>
+
+    <!-- PRICES -->
+    <section class="sec" id="arak" aria-labelledby="arak-t">
+      <h2 id="arak-t" class="sec__t">Árak</h2>
+      <div class="tabs" role="tablist" aria-label="Edzéstípus" id="planTabs"></div>
+      <div class="ledger" id="ledger" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="book" id="probaedzes" aria-labelledby="book-t">
+      <div class="book__grid">
+        <div class="book__side">
+          <h2 id="book-t">Ingyenes próbaedzés</h2>
+          <p class="book__p">Töltse ki az űrlapot, és visszahívjuk. Koncepció weboldal: az adatokat nem küldjük el.</p>
+          <aside class="sum" aria-label="A választott óra">
+            <p class="sum__l">A választott óra</p>
+            <p class="sum__main" id="sumClass">Functional Training</p>
+            <p id="sumWhen">–</p>
+            <p id="sumWho">–</p>
+          </aside>
+        </div>
+        <div class="book__panel">
+          <form id="bookForm" novalidate>
+            <div class="f">
+              <label for="f-name">Teljes név</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required pattern="[^\d\s]{2,}(\s+[^\d\s]{2,})+" data-err="Kérjük, adja meg a teljes nevét (vezeték- és keresztnév).">
+              <p class="e" id="f-name-e" hidden></p>
+            </div>
+            <div class="f">
+              <label for="f-phone">Telefonszám</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+36 30 000 0000" pattern="(\+36|06)[\s\-]?(20|30|31|50|70)[\s\-]?\d{3}[\s\-]?\d{4}" data-err="Kérjük, magyar mobilszámot adjon meg, például +36 30 000 0000.">
+              <p class="e" id="f-phone-e" hidden></p>
+            </div>
+            <div class="f">
+              <label for="f-mail">E-mail-cím</label>
+              <input id="f-mail" name="mail" type="email" autocomplete="email" required data-err="Kérjük, érvényes e-mail-címet adjon meg, például nev@pelda.hu.">
+              <p class="e" id="f-mail-e" hidden></p>
+            </div>
+            <fieldset class="f f--set">
+              <legend>Edzésforma</legend>
+              <div class="radios" id="radios"></div>
+              <p class="e" id="f-class-e" hidden></p>
+            </fieldset>
+            <div class="f">
+              <label for="f-slot">Időpont</label>
+              <select id="f-slot" name="slot" required data-err="Kérjük, válasszon időpontot.">
+                <option value="">Először az edzésformát válassza</option>
+              </select>
+              <p class="e" id="f-slot-e" hidden></p>
+            </div>
+            <div class="f f--check">
+              <input id="f-ok" name="ok" type="checkbox" required data-err="A jelentkezéshez el kell fogadnia az adatkezelési tájékoztatót.">
+              <label for="f-ok">Elfogadom az adatkezelési tájékoztatót (demó: valódi dokumentum nincs).</label>
+              <p class="e" id="f-ok-e" hidden></p>
+            </div>
+            <button class="btn btn--red btn--lg" type="submit"><i data-lucide="send" class="icon"></i>Jelentkezem</button>
+            <p class="e e--form" id="formNote" role="alert" hidden></p>
+          </form>
+
+          <div class="done" id="done" hidden tabindex="-1">
+            <i data-lucide="circle-check" class="icon icon--xl"></i>
+            <h3 id="doneTitle">Rendben!</h3>
+            <p id="doneText"></p>
+            <p class="done__demo">Koncepció weboldal: az adatait nem továbbítottuk és nem tároltuk.</p>
+            <button type="button" class="btn btn--ink" id="again">Új jelentkezés</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="sec sec--wine" id="helyszin" aria-labelledby="hely-t">
+      <h2 id="hely-t" class="sec__t">Helyszín</h2>
+      <div class="loc">
+        <div class="loc__main">
+          <p class="loc__addr"><i data-lucide="map-pin" class="icon"></i>Budapest, IX. kerület,<br>Vasöntő utca 7.</p>
+          <dl class="hrs">
+            <div><dt><i data-lucide="clock" class="icon"></i>Hétfő–péntek</dt><dd>7:30–21:00</dd></div>
+            <div><dt><i data-lucide="clock" class="icon"></i>Szombat–vasárnap</dt><dd>9:30–14:30</dd></div>
+          </dl>
+          <ul class="ct">
+            <li><i data-lucide="phone" class="icon"></i><a href="tel:+36300000000">+36 30 000 0000</a></li>
+            <li><i data-lucide="mail" class="icon"></i><span>info@erotter.example</span></li>
+          </ul>
+          <div class="soc">
+            <button type="button" class="btn btn--line btn--sm" data-demo><i data-lucide="camera" class="icon"></i>Instagram</button>
+            <button type="button" class="btn btn--line btn--sm" data-demo><i data-lucide="users" class="icon"></i>Facebook</button>
+            <button type="button" class="btn btn--line btn--sm" data-demo><i data-lucide="music" class="icon"></i>TikTok</button>
+          </div>
+          <p class="demo" id="demoNote" role="status" hidden>Koncepció weboldal: a közösségi gombok nem vezetnek sehová.</p>
+        </div>
+        <figure class="loc__img"><img src="../media/c-gym.webp" width="1200" height="675" loading="lazy" alt="Az Erőtér terme: gépek és súlyzók hosszú, fényes teremben, nagy ablakokkal"></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__logo">Erőtér</p>
+    <p class="foot__c">Koncepció weboldal, a VarBro portfóliójához készült.</p>
+    <a class="pill" href="https://varbro.pro" target="_blank" rel="noopener">Made by VarBro</a>
+  </footer>
+</body>
+</html>
