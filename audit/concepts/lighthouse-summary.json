@@ -1,0 +1,85 @@
+{
+ "a-mobile": {
+  "perf": 96,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 63,
+  "LCP": "1.5 s",
+  "CLS": "0",
+  "TBT": "230 ms",
+  "FCP": "1.5 s",
+  "bytes": "Total size was 506 KiB",
+  "failing": [
+   "total-blocking-time(0.87)",
+   "max-potential-fid(0.48)",
+   "unminified-javascript(0)",
+   "is-crawlable(0)",
+   "cache-insight(0.5)",
+   "document-latency-insight(0.5)",
+   "network-dependency-tree-insight(0)",
+   "render-blocking-insight(0)"
+  ]
+ },
+ "a-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 63,
+  "LCP": "0.5 s",
+  "CLS": "0",
+  "TBT": "0 ms",
+  "FCP": "0.4 s",
+  "bytes": "Total size was 507 KiB",
+  "failing": [
+   "unminified-javascript(0)",
+   "is-crawlable(0)",
+   "cache-insight(0)",
+   "document-latency-insight(0.5)",
+   "image-delivery-insight(0.5)",
+   "network-dependency-tree-insight(0)",
+   "render-blocking-insight(0.5)"
+  ]
+ },
+ "b-mobile": {
+  "perf": 93,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 63,
+  "LCP": "1.8 s",
+  "CLS": "0.02",
+  "TBT": "300 ms",
+  "FCP": "0.9 s",
+  "bytes": "Total size was 330 KiB",
+  "failing": [
+   "total-blocking-time(0.79)",
+   "max-potential-fid(0.41)",
+   "unminified-javascript(0.5)",
+   "is-crawlable(0)",
+   "cache-insight(0)",
+   "document-latency-insight(0.5)",
+   "image-delivery-insight(0.5)",
+   "network-dependency-tree-insight(0)",
+   "render-blocking-insight(0)"
+  ]
+ },
+ "b-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 63,
+  "LCP": "0.5 s",
+  "CLS": "0.002",
+  "TBT": "0 ms",
+  "FCP": "0.2 s",
+  "bytes": "Total size was 422 KiB",
+  "failing": [
+   "unminified-javascript(0.5)",
+   "is-crawlable(0)",
+   "cache-insight(0)",
+   "document-latency-insight(0.5)",
+   "image-delivery-insight(0)",
+   "network-dependency-tree-insight(0)",
+   "render-blocking-insight(0.5)"
+  ]
+ }
+}

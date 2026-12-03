@@ -1,0 +1,29 @@
+# Fitass redesign: két koncepció
+
+Előnézet (a repo gyökeréből): `python -m http.server 8765`, majd
+`http://localhost:8765/concepts/a/` és `http://localhost:8765/concepts/b/`.
+
+## A: Acél és tölgy (prémium, konverzió-fókusz)
+- Ötlet: a hero-ban edzésformát választ a látogató, és az oldal azonnal megmutatja a következő időpontot és az edzőt; az „Ezt foglalom” gomb előtölti a foglalási űrlapot.
+- Paletta: mist `#EDF1F0`, petrol `#0C2426`, oak `#A8501A`, sand `#E7DCCB`, oak-hi `#E8A268`.
+- Betűk: Bricolage Grotesque (cím), Instrument Sans (szöveg), saját tárhelyről.
+- Signature: osztályválasztó, amely a heróképet, a következő időpontot, az edzőt és az űrlapot együtt vezérli.
+
+## B: Pálya (merész, tipográfia-vezérelt)
+- Ötlet: ultramarin háttér, óriás kondenzált betűk, kemény élek. Az oldal egy edzőtábla: nincs dekoráció, a tipográfia a látvány.
+- Paletta: blue `#2230FF`, deep `#1620C7`, ink `#0A0A23`, chalk `#F2FF7A`, bone `#F4F4EE`.
+- Betűk: Big Shoulders Display 800/900 (cím), Space Grotesk (szöveg), saját tárhelyről.
+- Signature: edzőnév-lista; a névre mutatva/kattintva ott játszódik le az edző videója (egyetlen videóelem, csak a kiválasztott töltődik).
+
+## Lighthouse (lokális, headless Chrome, szimulált mobil / desktop)
+Lásd `lighthouse-summary.json`. Egy mérés eredménye (futásonként kb. ±3 pont ingadozik):
+
+| | Teljesítmény mobil | Teljesítmény desktop | Akadálymentesség | Bevált gyakorlatok |
+|---|---|---|---|---|
+| A | 96 | 100 | 100 | 100 |
+| B | 93–97 | 100 | 100 | 100 |
+
+A SEO pont (63) szándékosan alacsony: `noindex` van az oldalon, ezt a Lighthouse „nem indexelhető” hibaként jelzi.
+
+## Képernyőképek
+`{a|b}-{1440x900|390x844}-{hero|trainers|prices|booking|booking-errors|booking-success}.png`
