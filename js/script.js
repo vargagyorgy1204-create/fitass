@@ -98,11 +98,13 @@
   }
 
   /* ---- idő (Budapest) ---- */
+  /* Budapest ideje Intl nélkül (az Intl időzóna-betöltése mobilon ~100 ms): CET = UTC+1, nyári időszámítás március utolsó vasárnapjától október utolsó vasárnapjáig (01:00 UTC) */
   function budapestNow() {
-    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Budapest", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
-    const g = (t) => parts.find((p) => p.type === t).value;
-    const day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(g("weekday"));
-    return { day, mins: +g("hour") * 60 + +g("minute") };
+    const n = new Date(), y = n.getUTCFullYear();
+    const lastSun = (m) => { const d = new Date(Date.UTC(y, m + 1, 0, 1)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d; };
+    const dst = n >= lastSun(2) && n < lastSun(9);
+    const t = new Date(n.getTime() + (dst ? 7200000 : 3600000));
+    return { day: (t.getUTCDay() + 6) % 7, mins: t.getUTCHours() * 60 + t.getUTCMinutes() };
   }
   const DOOR_OPEN = "<path d=\"M10 21H2\" /><path d=\"M10 3H7a2 2 0 0 0-2 2v16\" /><path d=\"M14 12h.01\" /><path d=\"M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z\" /><path d=\"M22 21h-3\" />";
   const DOOR_CLOSED = "<path d=\"M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16\" /><path d=\"M2 21h20\" /><path d=\"M9 12h.01\" />";
