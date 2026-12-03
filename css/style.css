@@ -215,8 +215,8 @@ html.lock{overflow:hidden}
 .drawer__x{position:absolute;top:.8rem;right:.8rem;z-index:2;width:48px;height:48px;display:grid;place-items:center;background:var(--ink);border:2px solid var(--cream);cursor:pointer}
 .drawer__x:hover{background:var(--red);color:var(--ink);border-color:var(--red)}
 .drawer__in{display:flex;flex-direction:column;height:100%;overflow-y:auto;overscroll-behavior:contain}
-.drawer__img{display:block;width:100%;height:clamp(180px,38vh,420px);object-fit:cover;object-position:50% 14%;flex:none;background:var(--ox)}
-.drawer__body{padding:.9rem 1.4rem .6rem;display:grid;gap:.45rem;justify-items:start;align-content:start;flex:1}
+.drawer__img{display:block;width:100%;flex:1 1 38vh;min-height:min(38vh,420px);max-height:55vh;object-fit:cover;object-position:50% 14%;background:var(--ox)}
+.drawer__body{padding:.9rem 1.4rem .6rem;display:grid;gap:.45rem;justify-items:start;align-content:start;flex:none}
 .drawer__meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
 .drawer__role{font:700 .78rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red-text)}
 .drawer h2{font:900 clamp(2.2rem,6vw,2.9rem)/1.06 var(--f-d);text-transform:uppercase}
@@ -303,6 +303,7 @@ html.lock{overflow:hidden}
 /* prices */
 .tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
 .tabs button{min-height:52px;padding:.5rem 1.3rem;border:2px solid var(--cream);background:transparent;font-weight:700;cursor:pointer;font-size:1.05rem}
+@media (max-width:600px){.tabs{flex-wrap:nowrap;gap:.4rem}.tabs button{flex:1 1 0;min-width:0;padding:.5rem .3rem;font-size:1rem}.tab__x{display:none}}
 .tabs button[aria-selected="true"]{background:var(--red);color:var(--ink);border-color:var(--red)}
 .ledger{border-top:2px solid var(--cream)}
 .lr{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 1rem;align-items:baseline;padding:.9rem .2rem;border-bottom:2px solid #F3E9DA44}

@@ -356,7 +356,7 @@
     let plan = "group";
     Object.entries(PLANS).forEach(([k, v]) => {
       const b = document.createElement("button");
-      b.type = "button"; b.role = "tab"; b.textContent = v.label; b.dataset.plan = k;
+      b.type = "button"; b.role = "tab"; const [w1, ...w2] = v.label.split(" "); b.innerHTML = `${w1}<span class="tab__x"> ${w2.join(" ")}</span>`; b.dataset.plan = k;
       b.addEventListener("click", () => { if (plan === k) return; plan = k; renderPrices(true); });
       tabs.append(b);
     });
