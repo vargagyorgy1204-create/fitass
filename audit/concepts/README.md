@@ -53,3 +53,9 @@ A SEO pont (63) szándékosan alacsony: `noindex` van az oldalon, ezt a Lighthou
 - A videók kikerültek a C-ből (a/ és b/ még használja a régi videókat/posztereket, ezért a fájlok maradtak).
 - Lighthouse mobil (3 futás): 93 / 95 / 93, desktop 100; akadálymentesség 100; CLS 0. Átvitt méret: ~700 KB (ebből ~760 KB tömörítetlen Lucide a CDN-ről), a saját fájlok ~430 KB.
 - Képernyőképek: `c3-*.png`.
+
+## Erőtér (C) – picker CTA + inline SVG
+- Picker: the heading moved into the left column, so the card starts at the section top; facts row compacted. "Ezt foglalom" is fully visible with the section in view at 1440×900, 1366×768, 1280×720 and 390×844 (all six classes checked).
+- Lucide CDN script removed; 18 icons are inline SVG copied from lucide-static (currentColor, stroke 1.75, aria-hidden, width/height set). The open/closed door icon swaps its inner markup in JS.
+- Schedule board and price ledger build in idle time (or on first interaction).
+- Lighthouse mobile ×3: perf 100 / 99 / 99, TBT 90 / 110 / 100 ms, CLS 0, a11y/best-practices 100 (SEO 63 is the intentional noindex). Desktop 100 ×3.

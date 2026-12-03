@@ -62,7 +62,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ft = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const icons = () => window.lucide && window.lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
 
   /* ---- idő (Budapest) ---- */
   function budapestNow() {
@@ -71,6 +70,8 @@
     const day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(g("weekday"));
     return { day, mins: +g("hour") * 60 + +g("minute") };
   }
+  const DOOR_OPEN = "<path d=\"M10 21H2\" /><path d=\"M10 3H7a2 2 0 0 0-2 2v16\" /><path d=\"M14 12h.01\" /><path d=\"M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z\" /><path d=\"M22 21h-3\" />";
+  const DOOR_CLOSED = "<path d=\"M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16\" /><path d=\"M2 21h20\" /><path d=\"M9 12h.01\" />";
   function openStatus() {
     const { day, mins } = budapestNow();
     const [o, c] = day < 5 ? [450, 1260] : [570, 870];
@@ -78,7 +79,8 @@
     const fmt = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
     if (mins >= o && mins < c) el.textContent = `Most nyitva vagyunk, zárás ${fmt(c)}-kor`;
     else el.textContent = `Most zárva vagyunk. Nyitvatartás: hétfő–péntek 7:30–21:00, hétvégén 9:30–14:30`;
-    $(".hero__status .icon") && $(".hero__status").firstElementChild.setAttribute("data-lucide", mins >= o && mins < c ? "door-open" : "door-closed");
+    const ic = $(".hero__status .icon");
+    if (ic) ic.innerHTML = mins >= o && mins < c ? DOOR_OPEN : DOOR_CLOSED;
   }
   function nextSlot(cls) {
     const { day, mins } = budapestNow();
@@ -190,45 +192,54 @@
   const warmPv = () => pvs.forEach(loadPv);
   addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(warmPv, { timeout: 4000 }) : setTimeout(warmPv, 2500)));
 
-  /* ---- órarend ---- */
-  const board = $("#board");
-  const today = budapestNow().day;
-  DAYS.forEach((d, i) => {
-    const row = document.createElement("article");
-    row.className = "drow" + (i === today ? " is-today" : "");
-    row.innerHTML = `<h3 class="drow__d">${d}${i === today ? '<span class="drow__today">Ma</span>' : ""}</h3><div class="drow__s"></div>`;
-    const box = $(".drow__s", row);
-    SCHEDULE.filter((s) => s[0] === i).forEach((s) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "bs";
-      b.innerHTML = `<span class="bs__t">${s[1]}</span> <span class="bs__c">${CLASSES[s[2]].name}</span> <span class="bs__w">${s[3]}</span>`;
-      b.setAttribute("aria-label", `${s[1]} ${CLASSES[s[2]].name} ${s[3]}, ${d}: próbaedzés foglalása`);
-      b.addEventListener("click", () => setBooking(s[2], slotKey(s)));
-      box.append(b);
+  /* ---- órarend + árak: a hajtás alatt vannak, ezért tétlen időben épülnek fel ---- */
+  let lateDone = false;
+  function buildLate() {
+    if (lateDone) return;
+    lateDone = true;
+    /* ---- órarend ---- */
+    const board = $("#board");
+    const today = budapestNow().day;
+    DAYS.forEach((d, i) => {
+      const row = document.createElement("article");
+      row.className = "drow" + (i === today ? " is-today" : "");
+      row.innerHTML = `<h3 class="drow__d">${d}${i === today ? '<span class="drow__today">Ma</span>' : ""}</h3><div class="drow__s"></div>`;
+      const box = $(".drow__s", row);
+      SCHEDULE.filter((s) => s[0] === i).forEach((s) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "bs";
+        b.innerHTML = `<span class="bs__t">${s[1]}</span> <span class="bs__c">${CLASSES[s[2]].name}</span> <span class="bs__w">${s[3]}</span>`;
+        b.setAttribute("aria-label", `${s[1]} ${CLASSES[s[2]].name} ${s[3]}, ${d}: próbaedzés foglalása`);
+        b.addEventListener("click", () => setBooking(s[2], slotKey(s)));
+        box.append(b);
+      });
+      board.append(row);
     });
-    board.append(row);
-  });
 
-  /* ---- árak ---- */
-  const tabs = $("#planTabs"), ledger = $("#ledger");
-  let plan = "group";
-  Object.entries(PLANS).forEach(([k, v]) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.role = "tab"; b.textContent = v.label; b.dataset.plan = k;
-    b.addEventListener("click", () => { plan = k; renderPrices(); });
-    tabs.append(b);
-  });
-  const row = (n, s, p, cls = "") => `<div class="lr ${cls}"><span class="lr__n">${n}</span><span class="lr__s">${s}</span><span class="lr__p">${p}</span></div>`;
-  function renderPrices() {
-    $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.plan === plan)));
-    const p = PLANS[plan];
-    let h = row("Első próbaedzés", "Foglalj az alábbi űrlapon", "Ingyenes", "lr--free");
-    p.items.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
-    h += `<h3 class="lr__h">${p.unlimitedTitle}</h3>`;
-    p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
-    ledger.innerHTML = h;
+    /* ---- árak ---- */
+    const tabs = $("#planTabs"), ledger = $("#ledger");
+    let plan = "group";
+    Object.entries(PLANS).forEach(([k, v]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.role = "tab"; b.textContent = v.label; b.dataset.plan = k;
+      b.addEventListener("click", () => { plan = k; renderPrices(); });
+      tabs.append(b);
+    });
+    const row = (n, s, p, cls = "") => `<div class="lr ${cls}"><span class="lr__n">${n}</span><span class="lr__s">${s}</span><span class="lr__p">${p}</span></div>`;
+    function renderPrices() {
+      $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.plan === plan)));
+      const p = PLANS[plan];
+      let h = row("Első próbaedzés", "Foglalj az alábbi űrlapon", "Ingyenes", "lr--free");
+      p.items.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
+      h += `<h3 class="lr__h">${p.unlimitedTitle}</h3>`;
+      p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
+      ledger.innerHTML = h;
+    }
+    renderPrices();
   }
-  renderPrices();
+  const lateIdle = () => ("requestIdleCallback" in window ? requestIdleCallback(buildLate, { timeout: 1500 }) : setTimeout(buildLate, 800));
+  if (document.readyState === "complete") lateIdle(); else addEventListener("load", lateIdle);
+  ["pointerdown", "keydown", "scroll", "hashchange"].forEach((ev) => addEventListener(ev, buildLate, { once: true, passive: true }));
 
   /* ---- űrlap ---- */
   const form = $("#bookForm");
@@ -332,14 +343,4 @@
   radioEls.forEach((r) => { r.checked = r.value === "functional"; });
   fillSlots("functional", slotKey(nextSlot("functional")));
   summary();
-  /* Lucide (CDN) – a betöltés után, tétlen időben töltődik, hogy ne lassítsa az első megjelenítést */
-  const loadLucide = () => {
-    const s = document.createElement("script");
-    s.src = "https://unpkg.com/lucide@latest/dist/umd/lucide.js";
-    s.onload = icons;
-    document.head.append(s);
-  };
-  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(loadLucide, { timeout: 2500 }) : setTimeout(loadLucide, 1200));
-  if (document.readyState === "complete") idle(); else addEventListener("load", idle);
-  icons();
 })();
