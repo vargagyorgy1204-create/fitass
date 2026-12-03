@@ -11,14 +11,15 @@
     trx:        { name: "TRX",                 trainers: "Tóth Márton", tag: "Saját testsúly, kontroll", dur: "45 perc", lvl: "Minden szint", int: 3, desc: "Teljes test edzés TRX szalaggal, saját testsúllyal és kontrollal. A törzsizomzat aktiválására épül, egyszerre dolgozik az erőn és az egyensúlyon, a terhelést a testtartásoddal állítod." },
   };
   const DAYS = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"];
+  // [nap, idő, óra, edző, szabad hely] – a szabad helyek statikus demóértékek
   const SCHEDULE = [
-    [0, "07:30", "stretching", "Kovács Anna"], [0, "18:00", "functional", "Tóth Márton"], [0, "19:15", "yoga", "Szabó Réka"],
-    [1, "07:30", "trx", "Tóth Márton"], [1, "18:00", "upper", "Nagy Péter"], [1, "19:00", "boxing", "Nagy Péter"],
-    [2, "07:30", "yoga", "Szabó Réka"], [2, "17:30", "yoga", "Szabó Réka"], [2, "18:45", "stretching", "Kovács Anna"],
-    [3, "07:30", "boxing", "Nagy Péter"], [3, "18:30", "trx", "Tóth Márton"], [3, "19:45", "functional", "Tóth Márton"],
-    [4, "07:30", "functional", "Tóth Márton"], [4, "17:30", "stretching", "Szabó Réka"], [4, "18:30", "boxing", "Nagy Péter"],
-    [5, "10:00", "yoga", "Szabó Réka"], [5, "11:30", "functional", "Tóth Márton"],
-    [6, "10:00", "stretching", "Kovács Anna"], [6, "11:30", "upper", "Nagy Péter"],
+    [0, "07:30", "stretching", "Kovács Anna", 5], [0, "18:00", "functional", "Tóth Márton", 3], [0, "19:15", "yoga", "Szabó Réka", 2],
+    [1, "07:30", "trx", "Tóth Márton", 6], [1, "18:00", "upper", "Nagy Péter", 4], [1, "19:00", "boxing", "Nagy Péter", 1],
+    [2, "07:30", "yoga", "Szabó Réka", 7], [2, "17:30", "yoga", "Szabó Réka", 2], [2, "18:45", "stretching", "Kovács Anna", 5],
+    [3, "07:30", "boxing", "Nagy Péter", 8], [3, "18:30", "trx", "Tóth Márton", 3], [3, "19:45", "functional", "Tóth Márton", 6],
+    [4, "07:30", "functional", "Tóth Márton", 4], [4, "17:30", "stretching", "Szabó Réka", 6], [4, "18:30", "boxing", "Nagy Péter", 2],
+    [5, "10:00", "yoga", "Szabó Réka", 6], [5, "11:30", "functional", "Tóth Márton", 3],
+    [6, "10:00", "stretching", "Kovács Anna", 5], [6, "11:30", "upper", "Nagy Péter", 7],
   ];
   const PLANS = {
     group: {
@@ -58,6 +59,14 @@
       unlimited: [["Split kártya", "3 hónapra", 198000], ["Split kártya", "6 hónapra", 382000]],
     },
   };
+  // Mit tartalmaz a bérlet (a "Bérlet" sorok az edzésszám első számjegye szerint, a kártyák: unl)
+  const I = { csop: "Csoportos órák az órarend szerint", ol: "Öltöző és zuhany", gym: "Open gym a nyitvatartás alatt", fel: "Kezdő állapotfelmérés edzővel", szep: "SZÉP-kártyával is fizethető", sze: "Személyes edzés edzővel, egyeztetett időpontban", terv: "Edzésterv a céljaid szerint", spl: "Edző által vezetett, kisebb létszámú edzések" };
+  const INC = {
+    group:    { 4: [I.csop, I.ol, I.szep], 8: [I.csop, I.ol, I.fel, I.szep], 12: [I.csop, I.ol, I.gym, I.szep], 24: [I.csop, I.gym, I.fel, I.szep], unl: ["Korlátlan részvétel az órarend szerinti órákon", I.gym, I.ol, I.szep] },
+    personal: { 4: [I.sze, I.ol, I.szep], 8: [I.sze, I.terv, I.ol, I.szep], 12: [I.sze, I.terv, I.fel, I.szep], 24: [I.sze, I.terv, I.fel, I.szep], unl: ["Személyes edzések edzővel, egyeztetett időpontban", I.terv, I.gym, I.szep] },
+    split:    { 4: [I.spl, I.ol, I.szep], 8: [I.spl, I.ol, I.fel, I.szep], 12: [I.spl, I.ol, I.gym, I.szep], 24: [I.spl, I.gym, I.fel, I.szep], unl: ["Korlátlan részvétel a split edzéseken", I.gym, I.ol, I.szep] },
+  };
+  const REC = { group: "8 edzés · 1 hónap", personal: "8 edzés · 1 hónap", split: "8 edzés · 1 hónap" }; // egy ajánlott bérlet fülönként
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ft = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
@@ -79,6 +88,7 @@
     const fmt = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
     if (mins >= o && mins < c) el.textContent = `Most nyitva vagyunk, zárás ${fmt(c)}-kor`;
     else el.textContent = `Most zárva vagyunk. Nyitvatartás: hétfő–péntek 7:30–21:00, hétvégén 9:30–14:30`;
+    const el2 = $("#openNow2"); if (el2) el2.textContent = el.textContent;
     const ic = $(".hero__status .icon");
     if (ic) ic.innerHTML = mins >= o && mins < c ? DOOR_OPEN : DOOR_CLOSED;
   }
@@ -264,6 +274,7 @@
     /* ---- órarend ---- */
     const board = $("#board");
     const today = budapestNow().day;
+    const rows = [], slotEls = [];
     DAYS.forEach((d, i) => {
       const row = document.createElement("article");
       row.className = "drow" + (i === today ? " is-today" : "");
@@ -271,14 +282,46 @@
       const box = $(".drow__s", row);
       SCHEDULE.filter((s) => s[0] === i).forEach((s) => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "bs";
-        b.innerHTML = `<span class="bs__t">${s[1]}</span> <span class="bs__c">${CLASSES[s[2]].name}</span> <span class="bs__w">${s[3]}</span>`;
-        b.setAttribute("aria-label", `${s[1]} ${CLASSES[s[2]].name} ${s[3]}, ${d}: próbaedzés foglalása`);
+        b.type = "button"; b.className = "bs"; b.dataset.cls = s[2];
+        const few = s[4] <= 2;
+        b.innerHTML = `<span class="bs__t">${s[1]}</span> <span class="bs__c">${CLASSES[s[2]].name}</span> <span class="bs__w">${s[3]}</span> <span class="bs__f">${s[4]} szabad hely</span>${few ? ' <span class="bs__tag">Kevés hely</span>' : ""}`;
+        b.setAttribute("aria-label", `${s[1]} ${CLASSES[s[2]].name} ${s[3]}, ${s[4]} szabad hely${few ? ", kevés hely" : ""}, ${d}: próbaedzés foglalása`);
         b.addEventListener("click", () => setBooking(s[2], slotKey(s)));
-        box.append(b);
+        box.append(b); slotEls.push(b);
       });
-      board.append(row);
+      board.append(row); rows.push(row);
     });
+    /* szűrő: Összes + 6 óra; View Transitions, ha van; mozgáscsökkentésnél nincs animáció */
+    const fbox = $("#boardFilters"), count = $("#boardCount");
+    let filter = "all";
+    [["all", "Összes"], ...Object.entries(CLASSES).map(([k, v]) => [k, v.name])].forEach(([k, label]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.f = k; b.textContent = label; b.setAttribute("aria-pressed", String(k === "all"));
+      b.addEventListener("click", () => setFilter(k));
+      fbox.append(b);
+    });
+    const applyFilter = () => {
+      slotEls.forEach((b) => { b.hidden = filter !== "all" && b.dataset.cls !== filter; });
+      rows.forEach((r) => { r.hidden = !$(".bs:not([hidden])", r); });
+      $$("button", fbox).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+      const n = slotEls.filter((b) => !b.hidden).length;
+      count.textContent = filter === "all" ? `${n} időpont a héten` : `${n} időpont a héten: ${CLASSES[filter].name}`;
+    };
+    function setFilter(k) {
+      if (k === filter) return;
+      filter = k;
+      if (reduce.matches) return applyFilter();
+      if (document.startViewTransition) {
+        slotEls.forEach((b, i) => { b.style.viewTransitionName = "bs" + i; });
+        rows.forEach((r, i) => { r.style.viewTransitionName = "dr" + i; });
+        const t = document.startViewTransition(applyFilter);
+        t.finished.finally(() => { slotEls.forEach((b) => { b.style.viewTransitionName = ""; }); rows.forEach((r) => { r.style.viewTransitionName = ""; }); });
+      } else {
+        applyFilter();
+        board.classList.remove("is-fx"); void board.offsetWidth; board.classList.add("is-fx");
+      }
+    }
+    applyFilter();
 
     /* ---- árak ---- */
     const tabs = $("#planTabs"), ledger = $("#ledger");
@@ -289,14 +332,14 @@
       b.addEventListener("click", () => { plan = k; renderPrices(); });
       tabs.append(b);
     });
-    const row = (n, s, p, cls = "") => `<div class="lr ${cls}"><span class="lr__n">${n}</span><span class="lr__s">${s}</span><span class="lr__p">${p}</span></div>`;
+    const row = (n, s, p, cls = "", inc = null, rec = false) => `<div class="lr ${cls}${rec ? " lr--rec" : ""}"><span class="lr__n">${n}${rec ? ' <span class="lr__badge">Ajánlott</span>' : ""}</span><span class="lr__s">${s}</span><span class="lr__p">${p}</span>${inc ? `<div class="lr__inc"><p class="lr__il">Tartalmazza</p><ul>${inc.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>`;
     function renderPrices() {
       $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.plan === plan)));
       const p = PLANS[plan];
       let h = row("Első próbaedzés", "Foglalj az alábbi űrlapon", "Ingyenes", "lr--free");
-      p.items.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
+      p.items.forEach(([n, s, pr]) => { const bl = n === "Bérlet"; h += row(n, s, ft(pr), "", bl ? INC[plan][s.split(" ")[0]] : null, bl && s === REC[plan]); });
       h += `<h3 class="lr__h">${p.unlimitedTitle}</h3>`;
-      p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr)); });
+      p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr), "", INC[plan].unl); });
       ledger.innerHTML = h;
     }
     renderPrices();
@@ -401,6 +444,16 @@
     });
     cta.addEventListener("pointerleave", () => { cta.style.removeProperty("--mx"); cta.style.removeProperty("--my"); });
   }
+
+  /* ---- jogi dialógus (demó) ---- */
+  const legal = $("#legalDlg");
+  let legalOpener = null;
+  $$("[data-legal]").forEach((b) => b.addEventListener("click", () => {
+    legalOpener = b; $("#legalT").textContent = b.dataset.legal; legal.showModal();
+  }));
+  $("#legalClose").addEventListener("click", () => legal.close());
+  legal.addEventListener("click", (e) => { if (e.target === legal) legal.close(); });
+  legal.addEventListener("close", () => { if (legalOpener) legalOpener.focus({ preventScroll: true }); });
 
   openStatus();
   pick(current);

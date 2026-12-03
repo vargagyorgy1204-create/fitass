@@ -199,6 +199,8 @@
       <p class="eyebrow">[ 03 // ÓRAREND ]</p>
       <h2 id="orarend-t" class="sec__t">Heti órarend</h2>
       <p class="sec__p">Koncepció órarend. Kattints egy időpontra, és az űrlap előtölti a foglalást.</p>
+      <div class="filters" id="boardFilters" role="group" aria-label="Órák szűrése"></div>
+      <p class="filters__n" id="boardCount" role="status"></p>
       <div class="board" id="board"></div>
     </section>
 
@@ -212,6 +214,7 @@
     <section class="sec" id="arak" aria-labelledby="arak-t">
       <p class="eyebrow">[ 04 // ÁRAK ]</p>
       <h2 id="arak-t" class="sec__t">Árak</h2>
+      <p class="szepban"><span class="szep__dot" aria-hidden="true"></span>OTP • MBH • K&amp;H SZÉP-kártya elfogadóhely — fizess a szabadidő zsebből.</p>
       <div class="tabs" role="tablist" aria-label="Edzéstípus" id="planTabs"></div>
       <div class="ledger" id="ledger" role="tabpanel" aria-live="polite"></div>
     </section>
@@ -229,6 +232,14 @@
             <p id="sumWhen">–</p>
             <p id="sumWho">–</p>
           </aside>
+          <div class="bh">
+            <h3>Nyitvatartás</h3>
+            <dl>
+              <div><dt>Hétfő–péntek</dt><dd>7:30–21:00</dd></div>
+              <div><dt>Szombat–vasárnap</dt><dd>9:30–14:30</dd></div>
+            </dl>
+            <p class="bh__now" id="openNow2"></p>
+          </div>
         </div>
         <div class="book__panel">
           <form id="bookForm" novalidate>
@@ -310,7 +321,20 @@
     <p class="foot__logo">Erőtér</p>
     <p class="foot__c">Koncepció weboldal, a VarBro portfóliójához készült.</p>
     <a class="pill" href="https://varbro.pro" target="_blank" rel="noopener">Made by VarBro</a>
-    <p class="foot__legal">A képek illusztrációk, a koncepció szemléltetésére készültek.</p>
+    <div class="foot__row">
+      <p class="foot__legal">A képek illusztrációk, a koncepció szemléltetésére készültek.</p>
+      <ul class="foot__links" aria-label="Jogi tájékoztatók">
+        <li><button type="button" class="linkbtn" data-legal="Adatkezelési tájékoztató">Adatkezelési tájékoztató</button></li>
+        <li><button type="button" class="linkbtn" data-legal="ÁSZF">ÁSZF</button></li>
+        <li><button type="button" class="linkbtn" data-legal="Cookie beállítások">Cookie beállítások</button></li>
+      </ul>
+    </div>
   </footer>
+
+  <dialog class="legal" id="legalDlg" aria-labelledby="legalT">
+    <h2 id="legalT"></h2>
+    <p>Koncepció weboldal — ehhez a demóhoz nem tartozik valódi dokumentum.</p>
+    <button type="button" class="btn btn--red" id="legalClose">Rendben</button>
+  </dialog>
 </body>
 </html>
