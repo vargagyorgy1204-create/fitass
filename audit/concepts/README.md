@@ -36,3 +36,8 @@ A SEO pont (63) szándékosan alacsony: `noindex` van az oldalon, ezt a Lighthou
 - Lighthouse (3 futás): mobil 94 / 98 / 95, desktop 100; akadálymentesség 100; bevált gyakorlatok 100.
 - Kontraszt: lásd a jelentést; a piros csak gombokon (ink szöveggel, 4,78:1), nagy címeken és kiemeléseken szerepel.
 - Képernyőképek: `c-{1440x900|390x844}-{hero|picker|booking-prefilled|trainers|prices|booking-errors|booking-success}.png`
+
+### C: Ironforge-ötletek (SZÉP-badge, körvonalas H1, hero-reveal)
+- Motion: tiszta CSS (keyframes + `animation-timeline: scroll()`), nincs GSAP/Lenis; mágneses CTA ~12 sor JS. `prefers-reduced-motion` alatt minden végállapotban jelenik meg.
+- Lighthouse mobil (6 futás): 99, 72 (gépi zaj, TBT 1,8 s), 91, 99, 93, 99; desktop 99–100; CLS 0.
+- Képek: `c-motion-*.png` (betöltés, scrub, reduced-motion, mobil).

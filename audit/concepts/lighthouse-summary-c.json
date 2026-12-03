@@ -1,17 +1,18 @@
 {
  "c-mobile": {
-  "perf": 95,
+  "perf": 91,
   "a11y": 100,
   "bp": 100,
   "seo": 63,
   "LCP": "1.5 s",
   "CLS": "0",
-  "TBT": "230 ms",
+  "TBT": "360 ms",
   "FCP": "1.5 s",
-  "bytes": "Total size was 426 KiB",
+  "bytes": "Total size was 429 KiB",
   "failing": [
-   "total-blocking-time(0.86)",
-   "max-potential-fid(0.58)",
+   "total-blocking-time(0.72)",
+   "max-potential-fid(0.29)",
+   "mainthread-work-breakdown(0)",
    "unminified-javascript(0.5)",
    "is-crawlable(0)",
    "cache-insight(0.5)",
@@ -29,7 +30,7 @@
   "CLS": "0",
   "TBT": "0 ms",
   "FCP": "0.4 s",
-  "bytes": "Total size was 488 KiB",
+  "bytes": "Total size was 491 KiB",
   "failing": [
    "unminified-javascript(0.5)",
    "is-crawlable(0)",

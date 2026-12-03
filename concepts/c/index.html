@@ -27,6 +27,7 @@
 
   <header class="bar">
     <a class="bar__logo" href="#main" aria-label="Erőtér – kezdőlap">Erőtér</a>
+    <p class="szep szep--bar"><span class="szep__dot" aria-hidden="true"></span>SZÉP-kártya elfogadóhely</p>
     <a class="bar__cta" href="#probaedzes">Ingyenes próbaedzés</a>
     <button class="bar__menu" type="button" id="menuOpen" aria-haspopup="dialog" aria-label="Menü megnyitása"><i data-lucide="menu" class="icon"></i></button>
   </header>
@@ -52,13 +53,19 @@
       </picture>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__in">
-        <h1 id="h1" class="hero__word" aria-label="Erőtér"><span aria-hidden="true">E</span><span aria-hidden="true">R</span><span aria-hidden="true">Ő</span><span aria-hidden="true">T</span><span aria-hidden="true">É</span><span aria-hidden="true">R</span></h1>
-        <p class="hero__lead">Itt van helye az erődnek.</p>
-        <p class="hero__sub">Edzőterem Budapest IX. kerületében: hat edzésforma, négy edző, első alkalom ingyen.</p>
-        <p class="hero__status"><i data-lucide="door-open" class="icon"></i><span id="openNow">Nyitvatartás: hétfő–péntek 7:30–21:00</span></p>
-        <div class="hero__btns">
-          <a class="btn btn--red" href="#probaedzes"><i data-lucide="calendar-check" class="icon"></i>Ingyenes próbaedzés</a>
-          <a class="btn btn--line" href="#orarend"><i data-lucide="calendar-days" class="icon"></i>Heti órarend</a>
+        <p class="hero__brand">Erőtér</p>
+        <h1 id="h1" class="hero__h1" aria-label="Nincs kifogás. Csak nyers erő.">
+          <span class="ln" aria-hidden="true"><span class="ln__t">Nincs kifogás.</span></span>
+          <span class="ln ln--out" aria-hidden="true"><span class="ln__t">Csak nyers erő.</span></span>
+        </h1>
+        <div class="hero__rest">
+          <p class="hero__sub">Edzőterem Budapest IX. kerületében: hat edzésforma, négy edző, első alkalom ingyen.</p>
+          <p class="hero__status"><i data-lucide="door-open" class="icon"></i><span id="openNow">Nyitvatartás: hétfő–péntek 7:30–21:00</span></p>
+          <div class="hero__btns">
+            <a class="btn btn--red" id="heroCta" href="#probaedzes"><i data-lucide="calendar-check" class="icon"></i>Ingyenes próbaedzés</a>
+            <a class="btn btn--line" href="#orarend"><i data-lucide="calendar-days" class="icon"></i>Heti órarend</a>
+          </div>
+          <p class="szep szep--hero"><span class="szep__dot" aria-hidden="true"></span>SZÉP-kártya elfogadóhely</p>
         </div>
       </div>
     </section>

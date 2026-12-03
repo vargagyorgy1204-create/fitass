@@ -310,6 +310,19 @@
 
   $$("[data-demo]").forEach((b) => b.addEventListener("click", () => { $("#demoNote").hidden = false; }));
 
+  /* mágneses CTA (csak finom mutatóeszköz, mozgáscsökkentés nélkül) */
+  const cta = $("#heroCta");
+  if (matchMedia("(pointer: fine)").matches && !reduce.matches) {
+    cta.addEventListener("pointermove", (e) => {
+      const r = cta.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      cta.style.setProperty("--mx", `${(dx * 8).toFixed(1)}px`);
+      cta.style.setProperty("--my", `${(dy * 6).toFixed(1)}px`);
+    });
+    cta.addEventListener("pointerleave", () => { cta.style.removeProperty("--mx"); cta.style.removeProperty("--my"); });
+  }
+
   openStatus();
   pick(current);
   radioEls.forEach((r) => { r.checked = r.value === "functional"; });
