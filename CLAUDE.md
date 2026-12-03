@@ -43,7 +43,7 @@ first-load weight.
 - `CLASSES`: class names, tag line, duration, level, intensity, description, trainers.
 - `SCHEDULE`: weekly slots `[day, time, class, trainer, free spots]` (Mon = 0). Free spots (1-8) are static demo values; 2 or fewer shows the red "Kevés hely" tag. The filter buttons (Összes + the 6 classes) are built from `CLASSES`; filtering uses View Transitions when supported, a CSS fade otherwise, nothing under reduced motion. Opening hours: Mon-Fri 7:30-21:00,
   Sat-Sun 9:30-14:30 (also in the hero status, Helyszín section and `openStatus`).
-- `PLANS`: all prices (group, personal, split). Nothing else in the page states a price.
+- `PLANS`: all prices (group, personal, paros = "Páros edzések": two people, one trainer; prices are per person, shown with "/ fő"). Nothing else in the page states a price.
 - `INC` / `REC` (next to `PLANS`): the "Tartalmazza" list per bérlet row (by session count, `unl` for the cards) and the one "Ajánlott" bérlet per tab (8 edzés · 1 hónap). Keep includes to things the gym and photos support (no sauna). The SZÉP banner under the Árak heading names OTP, MBH and K&H.
 - Opening hours appear in the hero status, the booking-side "Nyitvatartás" block and Helyszín; `openStatus` fills both "Most nyitva" lines.
 - Footer legal links (Adatkezelési tájékoztató, ÁSZF, Cookie beállítások) open one shared demo `<dialog>`.

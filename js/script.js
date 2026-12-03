@@ -46,27 +46,29 @@
       unlimitedTitle: "Korlátlan személyes támogatás",
       unlimited: [["VIP kártya", "3 hónapra", 290000], ["VIP kártya", "6 hónapra", 560000]],
     },
-    split: {
-      label: "Split edzések",
+    paros: {
+      label: "Páros edzések",
+      note: "Ketten, egy edzővel: a személyi edzés figyelme, megosztott áron. Az árak személyenként értendők.",
+      per: true,
       items: [
-        ["Egyszeri split edzés", "1 alkalom", 8500],
+        ["Egyszeri páros edzés", "1 alkalom", 8500],
         ["Bérlet", "4 edzés · 1 hónap", 31000],
         ["Bérlet", "8 edzés · 1 hónap", 59000],
         ["Bérlet", "12 edzés · 1 hónap", 84000],
         ["Bérlet", "24 edzés · 3 hónap", 162000],
       ],
-      unlimitedTitle: "Korlátlan split csomagok",
-      unlimited: [["Split kártya", "3 hónapra", 198000], ["Split kártya", "6 hónapra", 382000]],
+      unlimitedTitle: "Korlátlan páros csomagok",
+      unlimited: [["Páros kártya", "3 hónapra", 198000], ["Páros kártya", "6 hónapra", 382000]],
     },
   };
   // Mit tartalmaz a bérlet (a "Bérlet" sorok az edzésszám első számjegye szerint, a kártyák: unl)
-  const I = { csop: "Csoportos órák az órarend szerint", ol: "Öltöző és zuhany", gym: "Open gym a nyitvatartás alatt", fel: "Kezdő állapotfelmérés edzővel", szep: "SZÉP-kártyával is fizethető", sze: "Személyes edzés edzővel, egyeztetett időpontban", terv: "Edzésterv a céljaid szerint", spl: "Edző által vezetett, kisebb létszámú edzések" };
+  const I = { csop: "Csoportos órák az órarend szerint", ol: "Öltöző és zuhany", gym: "Open gym a nyitvatartás alatt", fel: "Kezdő állapotfelmérés edzővel", szep: "SZÉP-kártyával is fizethető", sze: "Személyes edzés edzővel, egyeztetett időpontban", terv: "Edzésterv a céljaid szerint", spl: "Edzés ketten, egy edzővel" };
   const INC = {
     group:    { 4: [I.csop, I.ol, I.szep], 8: [I.csop, I.ol, I.fel, I.szep], 12: [I.csop, I.ol, I.gym, I.szep], 24: [I.csop, I.gym, I.fel, I.szep], unl: ["Korlátlan részvétel az órarend szerinti órákon", I.gym, I.ol, I.szep] },
     personal: { 4: [I.sze, I.ol, I.szep], 8: [I.sze, I.terv, I.ol, I.szep], 12: [I.sze, I.terv, I.fel, I.szep], 24: [I.sze, I.terv, I.fel, I.szep], unl: ["Személyes edzések edzővel, egyeztetett időpontban", I.terv, I.gym, I.szep] },
-    split:    { 4: [I.spl, I.ol, I.szep], 8: [I.spl, I.ol, I.fel, I.szep], 12: [I.spl, I.ol, I.gym, I.szep], 24: [I.spl, I.gym, I.fel, I.szep], unl: ["Korlátlan részvétel a split edzéseken", I.gym, I.ol, I.szep] },
+    paros:    { 4: [I.spl, I.ol, I.szep], 8: [I.spl, I.ol, I.fel, I.szep], 12: [I.spl, I.ol, I.gym, I.szep], 24: [I.spl, I.gym, I.fel, I.szep], unl: ["Korlátlan részvétel a páros edzéseken", I.gym, I.ol, I.szep] },
   };
-  const REC = { group: "8 edzés · 1 hónap", personal: "8 edzés · 1 hónap", split: "8 edzés · 1 hónap" }; // egy ajánlott bérlet fülönként
+  const REC = { group: "8 edzés · 1 hónap", personal: "8 edzés · 1 hónap", paros: "8 edzés · 1 hónap" }; // egy ajánlott bérlet fülönként
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ft = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
@@ -336,10 +338,12 @@
     function renderPrices() {
       $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.plan === plan)));
       const p = PLANS[plan];
+      const per = p.per ? '<span class="lr__per"> / fő</span>' : "";
+      const note = $("#planNote"); note.hidden = !p.note; note.textContent = p.note || "";
       let h = row("Első próbaedzés", "Foglalj az alábbi űrlapon", "Ingyenes", "lr--free");
-      p.items.forEach(([n, s, pr]) => { const bl = n === "Bérlet"; h += row(n, s, ft(pr), "", bl ? INC[plan][s.split(" ")[0]] : null, bl && s === REC[plan]); });
+      p.items.forEach(([n, s, pr]) => { const bl = n === "Bérlet"; h += row(n, s, ft(pr) + per, "", bl ? INC[plan][s.split(" ")[0]] : null, bl && s === REC[plan]); });
       h += `<h3 class="lr__h">${p.unlimitedTitle}</h3>`;
-      p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr), "", INC[plan].unl); });
+      p.unlimited.forEach(([n, s, pr]) => { h += row(n, s, ft(pr) + per, "", INC[plan].unl); });
       ledger.innerHTML = h;
     }
     renderPrices();

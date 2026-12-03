@@ -287,6 +287,8 @@ html.lock{overflow:hidden}
 .lr__inc li::before{content:"";position:absolute;left:0;top:.5em;width:.4rem;height:.4rem;background:var(--red)}
 .lr--rec{border:2px solid var(--red);background:#E63A2E1f;padding:1.1rem .9rem 1rem;margin:.5rem 0}
 .lr__badge{display:inline-block;vertical-align:.12em;margin-left:.5rem;background:var(--red);color:var(--ink);font:800 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:.3rem .5rem}
+.plan__note{margin:-1rem 0 1.6rem;max-width:40rem;color:var(--mute)}
+.lr__per{font:700 .9rem/1 var(--f-b);letter-spacing:0}
 .lr--free{background:var(--red);color:var(--ink);padding-inline:.8rem;border-bottom-color:var(--red)}
 .lr--free .lr__s{color:var(--ink)}
 .lr__h{font:900 clamp(1.6rem,4vw,2.2rem)/1 var(--f-d);text-transform:uppercase;color:var(--red);padding:1.8rem .2rem .6rem;border-bottom:2px solid var(--cream)}
